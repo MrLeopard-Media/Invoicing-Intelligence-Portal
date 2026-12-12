@@ -1,6 +1,6 @@
 # API contract v1
 
-Status: design, no endpoints implemented. Base path `/api/v1`. JSON over HTTPS; verified Supabase bearer token required except health. API derives user/workspace from validated membership, never from trusted client role fields. Standard users can act only on assigned seller/selected company; counterparty directory is a restricted projection.
+Status: target REST design; these `/api/v1` endpoints are not implemented. The foundation currently uses Next.js Server Actions and [Supabase RPCs](../operations/FOUNDATION.md), with page-based company pagination and optimistic versions. The REST idempotency/cursor contract below is future work. Base path `/api/v1`. JSON over HTTPS; verified Supabase bearer token required except health. API derives user/workspace from validated membership, never from trusted client role fields. Standard users can act only on assigned seller/selected company; counterparty directory is a restricted projection.
 
 ## Common behavior
 

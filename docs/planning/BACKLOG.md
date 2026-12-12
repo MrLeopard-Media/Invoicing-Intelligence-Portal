@@ -1,6 +1,6 @@
 # Implementation backlog
 
-All implementation tickets start **not started**. Dependencies refer to ticket IDs. Move to done only with code, verification and review evidence in [STATUS.md](STATUS.md).
+P01–P04 are **in progress**: scaffold/CI, the Auth/company database slice, login/admin controls and company create/edit/archive are implemented locally. Hosted setup, live acceptance, Storage and bulk import remain outstanding. P05–P20 are not started. Dependencies refer to ticket IDs. Move to done only with code, verification and review evidence in [STATUS.md](STATUS.md).
 
 | ID | Work | Dependencies | Requirement | Target |
 | --- | --- | --- | --- | --- |
@@ -28,4 +28,4 @@ All implementation tickets start **not started**. Dependencies refer to ticket I
 
 ## Immediate next actions
 
-Create the deployable Supabase migrations and application scaffold after the design is reviewed. Start with the narrow end-to-end path: invite → assigned company → source upload → one durable job → persisted result. Implement authorization before exposing company records. Create a synthetic dataset so UI work does not wait on private data.
+Finish hosted Supabase provisioning and run the live invite → assignment → persisted company acceptance checks. Then add private uploads and one durable ingestion job before expanding the AI pipeline. The development-only synthetic preview already supports visual review while cloud credentials are pending.

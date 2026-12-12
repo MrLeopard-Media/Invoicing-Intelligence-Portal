@@ -1,6 +1,6 @@
 # Inter-Company Service & Invoicing Intelligence Portal
 
-Planning baseline: December 12, 2026. **Documentation and schema design only; application implementation has not started.**
+Updated December 12, 2026. **The local authentication, administration and company-management foundation is implemented. Hosted Supabase connection is pending.**
 
 The portal will help staff discover commercially supported seller/buyer relationships, maintain invoice description libraries, and assess proposed invoices against recorded evidence and review rules. It supports 10 to 1,000+ entities, company-scoped access, asynchronous AI processing, and auditable human decisions.
 
@@ -24,13 +24,29 @@ User-selected plan: **December 22, 2026 pilot; January 9, 2027 full delivery**. 
 
 ## Technology recommendation
 
-Next.js / TypeScript / Tailwind, a NestJS API and Node worker, Supabase PostgreSQL + Auth + private Storage, pgvector, and Redis/BullMQ. Gemini is an available candidate for structured extraction and assessment through a provider adapter. Exact models, hosting, budgets, and region will be selected during setup.
+The implemented foundation uses Next.js, TypeScript, custom CSS, Supabase Auth and PostgreSQL RPCs/RLS. A separate API/worker, private Storage, pgvector, Redis/BullMQ and Gemini remain planned for ingestion and AI workflows. See the [implemented foundation](docs/operations/FOUNDATION.md) for the exact current architecture and API surface.
 
 ## Running the repository
 
-There is no application, package manifest, dev server, or deployed database yet. Review the documentation now. The schema is a portable PostgreSQL design with access denied by default; production policies, Supabase Auth linkage, vector indexes, and transactional service operations are explicit implementation tasks. See [database verification](docs/planning/STATUS.md) for checks actually completed.
+Use Node.js 22 or newer. Install and start:
 
-Run documentation checks with `python3 scripts/check-doc-links.py`. To repeat the isolated SQL checks, follow the setup comments in `scripts/check-schema.mjs`, then run `node scripts/check-schema.mjs`. These checks do not connect to a cloud database.
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Open `http://127.0.0.1:3000`. Without configuration, the app shows setup status. `/preview` is a development-only visual sample with synthetic data; no database or authentication bypass is provided. Follow [Supabase setup](docs/operations/SUPABASE.md) to provision the project, apply the migration, configure Auth and invite the initial administrator.
+
+```sh
+npm test
+npm run test:database
+npm run typecheck
+npm run build
+npm run check:docs
+```
+
+The database tests use isolated PGlite and do not connect to a cloud project. The original 28-table design can separately be checked with `node scripts/check-schema.mjs` after its documented dependency setup. See [status](docs/planning/STATUS.md) for verified results and remaining work.
 
 ## Evidence and scope handling
 
