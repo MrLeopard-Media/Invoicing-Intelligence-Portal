@@ -46,7 +46,13 @@ export function Review({ id, clear }: { id: string; clear: boolean }) {
     </form>
   );
 }
-export function ExportReport({ record: c }: { record: Check }) {
+export function ExportReport({
+  record: c,
+  sample = false,
+}: {
+  record: Check;
+  sample?: boolean;
+}) {
   function download() {
     const r = c.report,
       shares = percentages(r.lines.map((line) => line.amount));
@@ -73,7 +79,7 @@ export function ExportReport({ record: c }: { record: Check }) {
         "Rationale",
       ],
       ...r.lines.map((l, i) => [
-        c.id,
+        sample ? "SAMPLE " + c.id : c.id,
         c.created_at,
         r.seller,
         r.buyer,
@@ -100,7 +106,7 @@ export function ExportReport({ record: c }: { record: Check }) {
     );
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "invoice-check-" + c.id + ".csv";
+    a.download = (sample ? "sample-" : "") + "invoice-check-" + c.id + ".csv";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

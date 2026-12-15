@@ -69,7 +69,18 @@ export default async function Login({
               </button>
             </form>
           ) : (
-            <LoginForm configured={supabaseConfigured()} />
+            <>
+              <LoginForm configured={supabaseConfigured()} />
+              <div className="sample-entry">
+                <Link className="button secondary full" href="/demo">
+                  Open sample workspace
+                </Link>
+                <p className="small">
+                  Try a sample administrator account with fictional data. No
+                  password needed.
+                </p>
+              </div>
+            </>
           )}
         </div>
         <p className="login-footer">

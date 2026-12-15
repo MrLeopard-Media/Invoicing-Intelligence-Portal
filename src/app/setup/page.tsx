@@ -39,17 +39,15 @@ export default function Setup() {
           </div>
         </div>
         <div className="heading-actions">
-          <Link href="/login" className="button primary">
+          <Link href="/login" className="button secondary">
             Go to sign in
           </Link>
-          {process.env.NODE_ENV !== "production" && (
-            <Link href="/preview" className="button secondary">
-              View sample design
-            </Link>
-          )}
+          <Link href="/demo" className="button primary">
+            Open sample workspace
+          </Link>
         </div>
         <p className="muted small">
-          No sample company is stored in your database.
+          The sample workspace uses fictional data. Changes reset on refresh.
         </p>
       </section>
     </main>

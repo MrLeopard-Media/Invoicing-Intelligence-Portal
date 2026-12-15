@@ -1,0 +1,70 @@
+.sample .topbar .text-button,
+.sample .topbar .text-link {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.sample-label {
+  font-size: 0.8rem;
+  color: #31558c;
+}
+.sample .sample-alert {
+  color: #955000;
+  background: #fff2dd;
+}
+.sample .sample-search {
+  max-width: 320px;
+  font-size: 0.85rem;
+}
+.sample-company {
+  padding: 18px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+.sample-company summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sample-company summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 1.1rem;
+}
+.sample-company[open] summary::after {
+  content: "−";
+}
+.sample-company p {
+  margin: 16px 0;
+}
+.sample-company ~ .empty-state {
+  display: none;
+}
+.sample .preserve {
+  overflow-wrap: anywhere;
+}
+.sample .sidebar .user-block strong {
+  max-width: 160px;
+}
+.sample .topbar-right {
+  gap: 10px;
+}
+@media (max-width: 420px) {
+  .sample .topbar {
+    padding: 0 10px;
+  }
+  .sample .topbar-right {
+    gap: 4px;
+  }
+  .sample .topbar svg {
+    display: none;
+  }
+  .sample .topbar .text-link,
+  .sample .topbar .text-button,
+  .sample-label {
+    font-size: 0.74rem;
+  }
+}

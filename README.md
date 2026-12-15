@@ -4,6 +4,12 @@ Updated December 15, 2026. **Interlink V1 release candidate** is ready for local
 
 Staff can look up seller and buyer relationships, maintain service descriptions, check invoice allocations against recorded mappings and billing history, and record human decisions. The [V1 guide and schema](docs/operations/V1.md) distinguish working features from the longer-term design. See [inputs for Leo](docs/LEO-INPUTS.md) for pilot decisions.
 
+## Show the sample account
+
+[Open the public demo](https://invoicing-intelligence-portal.vercel.app/demo) or choose **Open sample workspace** from setup or login. Anyone with the link can try the fictional administrator profile `demo@example.test` without a password. No Supabase identity or real workspace permissions are granted. Changes live in the current tab’s memory and reset on refresh. Use only fictional information.
+
+Try **Try a mapped pair**, enter 1234.57, select the two mapped services and click **Split equally**. Run the check, record a sample decision and verify the change under Overview. The sample evaluates mappings and arithmetic only. Company records are fixed, member changes are simulated and email, file imports and AI are unavailable. The separate local demo below runs the full development database fixture.
+
 ## Start here
 
 - [Brief for Leo](docs/LEO-REVIEW.md): proposed solution, schema overview, milestones, decisions.

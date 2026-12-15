@@ -28,7 +28,12 @@ export function CheckForm({
   seller,
   buyer: initial,
   items,
+  sample,
 }: {
+  sample?: {
+    onSeller: (id: string) => void;
+    onCheck: (input: unknown) => void;
+  };
   entities: Entity[];
   seller: string;
   buyer?: string;
@@ -90,6 +95,10 @@ export function CheckForm({
         amount: cents(selected[i.id]),
       })),
     };
+    if (sample) {
+      sample.onCheck(input);
+      return;
+    }
     const hash = JSON.stringify(input);
     if (request.current?.hash !== hash)
       request.current = { hash, id: crypto.randomUUID() };
@@ -111,7 +120,9 @@ export function CheckForm({
                 value={seller}
                 disabled={pending}
                 onChange={(e) =>
-                  router.push("/checks/new?seller=" + e.target.value)
+                  sample
+                    ? sample.onSeller(e.target.value)
+                    : router.push("/checks/new?seller=" + e.target.value)
                 }
               >
                 {entities
@@ -297,7 +308,10 @@ export function CheckForm({
           <ArrowRight size={17} />
         </button>
         <p className="small muted">
-          Saves a review record. No invoice is issued.
+          {sample
+            ? "Saved only until this page is refreshed."
+            : "Saves a review record."}{" "}
+          No invoice is issued.
         </p>
       </aside>
     </div>

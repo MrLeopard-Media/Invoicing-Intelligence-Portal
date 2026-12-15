@@ -1588,3 +1588,13 @@ th {
 .page-heading p:last-child {
   font-size: 1rem;
 }
+
+.sample-entry {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.sample-entry p {
+  margin: 10px 0 0;
+}
