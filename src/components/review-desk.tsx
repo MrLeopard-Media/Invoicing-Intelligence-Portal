@@ -1,3 +1,5 @@
+import { LedgerFilter } from "./ledger-filter";
+import { InvoiceRoute } from "./invoice-route";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -73,6 +75,10 @@ function checkStatus({ decision, stale, report }: Check) {
   return { label: findings[report.status], tone: tones[report.status] };
 }
 
+function flaggedForReview(c: Check) {
+  return c.stale || c.report.status !== "mapped";
+}
+
 export function CheckLedger({
   rows,
   show,
@@ -82,42 +88,54 @@ export function CheckLedger({
 }) {
   return (
     <div className="ledger">
-      <div className="ledger-head" aria-hidden="true">
-        <span>
-          Seller <ArrowRight /> Buyer
-        </span>
-        <span>Status</span>
-        <span>Amount</span>
-      </div>
-      {rows.map((c) => {
-        const { label, tone } = checkStatus(c);
-        return (
-          <DeskLink
-            key={c.id}
-            href={"/checks/" + c.id}
-            action={show && (() => show(c.id))}
-          >
-            <span className="route">
-              <span>
-                <span className="sr-only">Seller </span>
-                {c.report.seller}
-              </span>
-              <span>
-                <span className="sr-only">Buyer </span>
-                {c.report.buyer}
-              </span>
+      <LedgerFilter
+        states={rows.map((c) =>
+          c.decision
+            ? "complete"
+            : flaggedForReview(c)
+              ? "exception"
+              : "pending",
+        )}
+        header={
+          <div className="ledger-head" aria-hidden="true">
+            <span>
+              Seller <ArrowRight /> Buyer
             </span>
-            <span className={"badge result " + tone}>{label}</span>
-            <span className="amount">
-              {money(c.report.total, c.report.currency)}
-              <time dateTime={c.created_at}>
-                {recordedDate.format(new Date(c.created_at))}
-              </time>
-            </span>
-            <ChevronRight />
-          </DeskLink>
-        );
-      })}
+            <span>Status</span>
+            <span>Amount</span>
+          </div>
+        }
+      >
+        {rows.map((c) => {
+          const { label, tone } = checkStatus(c);
+          return (
+            <DeskLink
+              key={c.id}
+              href={"/checks/" + c.id}
+              action={show && (() => show(c.id))}
+            >
+              <span className="route">
+                <span>
+                  <span className="sr-only">Seller </span>
+                  {c.report.seller}
+                </span>
+                <span>
+                  <span className="sr-only">Buyer </span>
+                  {c.report.buyer}
+                </span>
+              </span>
+              <span className={"badge result " + tone}>{label}</span>
+              <span className="amount">
+                {money(c.report.total, c.report.currency)}
+                <time dateTime={c.created_at}>
+                  {recordedDate.format(new Date(c.created_at))}
+                </time>
+              </span>
+              <ChevronRight />
+            </DeskLink>
+          );
+        })}
+      </LedgerFilter>
     </div>
   );
 }
@@ -130,15 +148,29 @@ function DeskSummary({
   records: Check[];
 }) {
   const pending = records.filter((c) => !c.decision);
-  const flagged = pending.filter(
-    (c) => c.stale || c.report.status !== "mapped",
-  ).length;
+  const flagged = pending.filter(flaggedForReview).length;
   const mapped = pending.length - flagged;
   const share = pending.length ? (mapped / pending.length) * 100 : 0;
   const gap =
     mapped && flagged ? Math.min(1.25, share / 2, (100 - share) / 2) : 0;
   return (
     <section className="panel desk-summary" aria-label="Review summary">
+      <svg
+        aria-hidden="true"
+        className="ledger-engraving"
+        fill="none"
+        preserveAspectRatio="none"
+        viewBox="0 0 900 40"
+      >
+        {Array.from({ length: 13 }, (_, i) => (
+          <path
+            key={i}
+            stroke={i < 7 ? "var(--blue)" : "var(--teal)"}
+            strokeWidth=".75"
+            d={`M0 ${8 + i * 2.7} C170 ${65 - 3 * i} 245 ${-18 + i * 5} 450 ${23 + i} S730 ${58 - i * 5} 900 ${2 + i * 3}`}
+          />
+        ))}
+      </svg>
       <dl>
         <div>
           <dt>Active companies</dt>
@@ -246,7 +278,7 @@ export function ReviewDesk({
             <CheckLedger rows={records.slice(0, 7)} show={sample?.show} />
           ) : (
             <div className="empty-state onboarding">
-              <ClipboardCheck />
+              <InvoiceRoute />
               <h3>No invoice checks yet</h3>
               <p>
                 {!canCheck
@@ -255,9 +287,15 @@ export function ReviewDesk({
                     : "Ask your administrator for company access before starting a check."
                   : "Choose a seller and buyer, then compare invoice lines with their mapped services."}
               </p>
-              <Link className="text-link" href="/services">
-                Open service network <ArrowRight />
-              </Link>
+              {!canCheck && admin ? (
+                <Link className="text-link" href="/companies/new">
+                  Add a company <ArrowRight />
+                </Link>
+              ) : (
+                <Link className="text-link" href="/services">
+                  Open service network <ArrowRight />
+                </Link>
+              )}
             </div>
           )}
         </section>

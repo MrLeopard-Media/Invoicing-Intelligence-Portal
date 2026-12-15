@@ -1,17 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import {
-  Building2,
-  ClipboardCheck,
-  LayoutDashboard,
-  Network,
-  ShieldCheck,
-  FlaskConical,
-  Plus,
-  RotateCcw,
-  LogOut,
-} from "lucide-react";
+import { FlaskConical, Plus, RotateCcw, LogOut } from "lucide-react";
 import { ReviewDesk, CheckLedger } from "@/components/review-desk";
 import { CheckForm } from "@/components/check-form";
 import { RelationshipMap } from "@/components/relationship-map";
@@ -31,14 +21,8 @@ import {
   sampleAccount,
 } from "@/lib/sample";
 
-const sections = [
-  ["overview", "Overview", LayoutDashboard],
-  ["companies", "Companies", Building2],
-  ["services", "Service network", Network],
-  ["checks", "Invoice checks", ClipboardCheck],
-  ["admin", "Admin", ShieldCheck],
-] as const;
-type Page = (typeof sections)[number][0] | "new" | "report";
+import { Navigation, type Section } from "@/components/navigation";
+type Page = Section | "new" | "report";
 const byId = (id: string) => companies.find((c) => c.id === id)!;
 type Decision = NonNullable<Check["decision"]>;
 
@@ -117,23 +101,11 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
         Skip to content
       </a>
       <aside className="sidebar">
-        {brand}
-        <nav aria-label="Sample navigation">
-          {sections.map(([id, name, Icon]) => (
-            <a
-              key={id}
-              href="#main"
-              aria-current={active === id ? "page" : undefined}
-              onClick={(event) => {
-                event.preventDefault();
-                go(id);
-              }}
-            >
-              <Icon size={19} />
-              {name}
-            </a>
-          ))}
-        </nav>
+        <Navigation
+          brand={brand}
+          admin
+          sample={{ active, go, start: () => start() }}
+        />
         <div className="sidebar-bottom">
           <div className="user-block">
             <div className="avatar">DE</div>

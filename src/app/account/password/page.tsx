@@ -1,3 +1,4 @@
+import { ThemeSwitch } from "@/components/theme";
 import { redirect } from "next/navigation";
 import { supabase } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/config";
@@ -10,6 +11,9 @@ export default async function Password() {
   if (!user) redirect("/login");
   return (
     <main className="standalone">
+      <div className="appearance">
+        <ThemeSwitch />
+      </div>
       <section className="panel auth-card">
         <p className="eyebrow">Account security</p>
         <h1>Set your password</h1>

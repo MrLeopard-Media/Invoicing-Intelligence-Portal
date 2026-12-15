@@ -77,7 +77,7 @@
   border-radius: 10px;
   padding: 8px 12px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--panel);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
@@ -113,13 +113,43 @@
   scroll-margin-top: 20px;
 }
 @media (max-width: 540px) {
+  .filters label {
+    flex-basis: 100%;
+  }
   .map-root,
   .network-nodes a {
     padding: 8px;
     font-size: 0.8125rem;
   }
   .relationship-map {
-    grid-template-columns: minmax(0, 1fr) 13% minmax(0, 1.3fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .relationship-map > svg {
+    display: none;
+  }
+  .network-nodes {
+    grid-auto-rows: auto;
+    margin-left: 16px;
+    padding: 12px 0 0 20px;
+    gap: 12px;
+    border-left: 1px solid var(--connector);
+  }
+  .network-nodes a {
+    position: relative;
+  }
+  .network-nodes a::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    width: 20px;
+    top: 50%;
+    border-top: 1px solid var(--connector);
+  }
+  .network-nodes a > * {
+    white-space: normal;
+  }
+  .relationship-map small {
+    font-size: 0.75rem;
   }
 }
 .service-row {
@@ -199,7 +229,7 @@
 }
 .service-choice:hover,
 .service-choice:has(:checked) {
-  background: #f5f9ff;
+  background: var(--blue-soft);
 }
 .service-choice input {
   width: 16px;
@@ -289,8 +319,8 @@
 }
 .catalog {
   padding: 16px;
-  border: 1px dashed #c5d5ec;
-  background: #f7faff;
+  border: 1px dashed var(--field-line);
+  background: var(--bg);
   border-radius: 10px;
   font-size: 0.875rem;
 }
@@ -312,10 +342,10 @@
   padding: 12px;
   border: 0;
   border-bottom: 1px solid var(--line);
-  background: white;
+  background: var(--panel);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 .catalog .choices button:hover {
-  background: #eaf2ff;
+  background: var(--blue-soft);
 }

@@ -22,11 +22,17 @@ V2 changes how finance teams see and review inter-company invoices. It keeps the
 | Layout  | Share the review desk between the signed-in portal and public sample. Stack company details on phones.                                                                   |
 | Details | Connect sellers and buyers, align dates and amounts, and show keyboard focus.                                                                                            |
 | Visuals | Draw a pending-check chart from visible records and show a fictional mapped service on sign-in. Both visuals use HTML and SVG. No external image generation is involved. |
-| Motion  | Limit transitions to control feedback and honor reduced motion.                                                                                                          |
+| Motion  | Animate the active menu indicator, chart entrance and invoice route. Honor reduced motion.                                                                               |
+
+## Appearance and navigation
+
+Interlink starts with the device’s light or dark preference. The sun and moon controls save an override in this browser and update other open tabs on the same origin. Printed reports use the light palette.
+
+On desktop, collapse the sidebar to make room for wider tables. On phones, the bottom bar switches sections and the magnifying glass opens the quick menu. Press **Command K** on macOS or **Ctrl K** on Windows or Linux. Type to narrow the results, use the arrow keys to select, Enter to navigate and Escape to dismiss. The menu respects the existing administrator and member roles. The sample keeps its actions inside the sample workspace.
 
 ## Checking the numbers
 
-The signed-in desk summarizes the latest 25 accessible checks at most. The standalone sample summarizes its in-memory session. Both show the seven most recent rows and link to history. The pending count excludes decisions. A pending record is flagged if stale, blocked or unmapped. The chart reports counts, so different currencies are never added together.
+The signed-in desk summarizes the latest 25 accessible checks at most. The standalone sample summarizes its in-memory session. Both show the seven most recent rows and link to history. The filters apply to the displayed rows. Pending excludes decisions, and Exceptions shows only flagged pending checks. The summary stays unchanged when filtering. A pending record is flagged if stale, blocked or unmapped. The chart reports counts, so different currencies are never added together.
 
 ## Local review
 

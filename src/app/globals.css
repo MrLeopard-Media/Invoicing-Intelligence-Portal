@@ -1,19 +1,11 @@
+@import "./colors.css";
+
 :root {
-  --bg: #f8f9fb;
-  --panel: #fff;
-  --ink: #171e2c;
-  --secondary: #465163;
-  --muted: #606b7c;
-  --line: #e2e6ed;
-  --blue: #2658cf;
-  --blue-soft: #ebf1ff;
-  --flag: #e39a2c;
   --radius: 16px;
   --rail: 240px;
   --edge: 32px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-size: 16px;
-  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -128,43 +120,9 @@ svg.lucide {
   width: 28px;
   height: 28px;
 }
-.sidebar .brand {
-  min-height: 60px;
-  margin: 0 8px 24px;
-}
-.sidebar nav {
-  display: grid;
-  gap: 4px;
-}
-.sidebar nav > a {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 8px 12px;
-  min-height: 36px;
-  line-height: 20px;
-  border-radius: 8px;
-  color: var(--secondary);
-  font-weight: 500;
-}
-.sidebar nav > a svg {
-  color: var(--muted);
-}
-.sidebar nav > a:hover {
-  background: var(--bg);
-  color: var(--ink);
-}
-.sidebar nav > a[aria-current="page"] {
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-weight: 600;
-}
-.sidebar nav > a[aria-current="page"] svg {
-  color: inherit;
-}
 .sidebar-bottom {
-  margin-top: auto;
-  padding-top: 24px;
+  order: 5;
+  padding-top: 16px;
 }
 .user-block {
   display: flex;
@@ -177,7 +135,7 @@ svg.lucide {
 .company-logo {
   display: grid;
   place-items: center;
-  background: #f2f4f8;
+  background: var(--raised);
   color: var(--secondary);
   width: 32px;
   height: 32px;
@@ -312,22 +270,22 @@ svg.lucide {
   text-align: center;
 }
 .primary {
-  background: var(--blue);
-  color: #fff;
+  background: var(--action);
+  color: var(--on-action);
 }
 .primary:hover:not(:disabled) {
-  background: #1947b3;
+  background: var(--action-hover);
 }
 .secondary,
 .white {
   background: var(--panel);
-  border-color: #d1d6df;
+  border-color: var(--field-line);
   color: var(--ink);
   box-shadow: 0 1px 2px #00000008;
 }
 .secondary:hover:not(:disabled) {
   background: var(--bg);
-  border-color: #abb5c3;
+  border-color: var(--muted);
 }
 .full {
   width: 100%;
@@ -361,7 +319,7 @@ svg.lucide {
 .text-button:hover,
 .topbar-right a:hover,
 .topbar-right button:hover {
-  color: #163ea0;
+  color: var(--link-hover);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -423,8 +381,8 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid #cbd1db;
-  background: #fff;
+  border: 1px solid var(--field-line);
+  background: var(--field);
   border-radius: 8px;
   padding: 8px 12px;
   color: var(--ink);
@@ -437,7 +395,7 @@ textarea::placeholder {
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: #779be7;
+  border-color: var(--blue);
 }
 select {
   appearance: none;
@@ -456,7 +414,7 @@ table {
   font-size: 0.8125rem;
 }
 thead {
-  background: #f8fafc;
+  background: var(--raised);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -523,18 +481,18 @@ tbody tr:hover {
   overflow-wrap: anywhere;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #f0f3f8;
+  background: var(--raised);
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
 }
 .badge.green {
-  background: #edf8f3;
-  color: #17664a;
+  background: var(--success-bg);
+  color: var(--success);
 }
 .badge.gray {
-  background: #eff1f5;
+  background: var(--raised);
   color: var(--muted);
 }
 .revision-label {
@@ -604,11 +562,11 @@ tbody tr:hover {
   display: grid;
   place-items: center;
   margin: auto;
-  background: #edf3ff;
+  background: var(--blue-soft);
   border-radius: 14px;
   width: 64px;
   height: 64px;
-  color: #6288cf;
+  color: var(--blue);
 }
 .empty-state.compact {
   padding: 40px 24px;
@@ -617,8 +575,8 @@ tbody tr:hover {
 .notice {
   padding: 16px 16px;
   border-radius: 8px;
-  border: 1px solid #d5e4fb;
-  background: #edf4ff;
+  border: 1px solid var(--line);
+  background: var(--blue-soft);
   color: var(--muted);
   font-size: 0.875rem;
   margin: 0 0 20px;
@@ -627,19 +585,19 @@ tbody tr:hover {
   text-decoration: underline;
 }
 .notice.danger {
-  background: #fff1f0;
-  border-color: #f4d3d0;
-  color: #a33c37;
+  background: var(--error-bg);
+  border-color: color-mix(in srgb, var(--error) 25%, transparent);
+  color: var(--error);
 }
 .notice.success {
-  background: #edf9f2;
-  border-color: #d3ebdd;
-  color: #347454;
+  background: var(--success-bg);
+  border-color: color-mix(in srgb, var(--success) 25%, transparent);
+  color: var(--success);
 }
 .preview-notice {
-  background: #fff8e8;
-  border-color: #f1e5c9;
-  color: #79531b;
+  background: var(--warning-bg);
+  border-color: color-mix(in srgb, var(--warning) 25%, transparent);
+  color: var(--warning);
   font-size: 0.75rem;
 }
 .muted {
@@ -694,12 +652,12 @@ tbody tr:hover {
   grid-column: 1/-1;
 }
 .required {
-  color: #c27870;
+  color: var(--error);
 }
 .field-error {
   display: block;
   font-size: 0.75rem;
-  color: #a6372c;
+  color: var(--error);
   margin-top: 3px;
 }
 .form-footer {
@@ -766,7 +724,7 @@ tbody tr:hover {
   position: absolute;
   width: 8px;
   height: 8px;
-  background: #7d9ed9;
+  background: var(--connector);
   border-radius: 50%;
   left: -5px;
   top: 4px;
@@ -903,8 +861,8 @@ legend {
   text-align: center;
 }
 .setup-icon {
-  background: #e3ecfd;
-  color: #577ec3;
+  background: var(--blue-soft);
+  color: var(--blue);
   display: inline-grid;
   place-items: center;
   border-radius: 18px;
@@ -936,7 +894,7 @@ legend {
 }
 .setup-checklist svg {
   width: 20px;
-  color: #749b87;
+  color: var(--success);
   flex-shrink: 0;
 }
 .setup-content .heading-actions {
@@ -946,13 +904,13 @@ legend {
 .loading-line {
   height: 40px;
   width: 45%;
-  background: #e7ecf5;
+  background: var(--raised);
   border-radius: 8px;
   margin-bottom: 32px;
 }
 .loading-block {
   height: 230px;
-  background: #e7ecf5;
+  background: var(--raised);
   border-radius: 12px;
 }
 .loading-state p {
@@ -973,7 +931,7 @@ legend {
   width: auto;
   height: auto;
   clip: auto;
-  background: white;
+  background: var(--panel);
   padding: 12px;
   z-index: 100;
 }
@@ -1084,32 +1042,9 @@ input:is([type="checkbox"], [type="radio"]) {
     display: block;
     position: static;
     width: 100%;
-    padding: 0 12px 12px;
+    padding: 0 16px;
     border-right: none;
     border-bottom: 1px solid var(--line);
-  }
-  .sidebar .brand {
-    font-size: 1.25rem;
-    min-height: 52px;
-    margin: 0 4px;
-  }
-  .sidebar .brand svg {
-    width: 24px;
-    height: 24px;
-  }
-  .sidebar nav {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: 4px;
-  }
-  .sidebar nav > a {
-    flex-direction: column;
-    justify-content: flex-start;
-    text-align: center;
-    font-size: 0.75rem;
-    padding: 8px 0;
-    gap: 4px;
-    line-height: 16px;
-    overflow-wrap: anywhere;
   }
   .sidebar-bottom,
   .environment {
@@ -1185,18 +1120,6 @@ input:is([type="checkbox"], [type="radio"]) {
   }
 }
 @media (max-width: 400px) {
-  .sidebar {
-    padding: 0 4px 8px;
-  }
-  .sidebar .brand {
-    margin-left: 12px;
-  }
-  .sidebar nav {
-    gap: 0;
-  }
-  .sidebar nav > a {
-    font-size: 0.6875rem;
-  }
   .standalone {
     padding: 12px;
   }
@@ -1259,5 +1182,49 @@ input:is([type="checkbox"], [type="radio"]) {
   .directory-panel .mono:before {
     content: "Registration ";
     font-family: "DM Sans Variable", sans-serif;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .stacked-table,
+  .stacked-table tbody {
+    display: block;
+  }
+  .stacked-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .stacked-table tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stacked-table tr td {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: baseline;
+    justify-items: start;
+    padding: 0;
+    gap: 8px;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+    color: var(--secondary);
+    white-space: normal;
+  }
+  .stacked-table td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+}
+@media screen and (max-width: 540px) {
+  .page-heading > .button.primary {
+    width: 100%;
+    min-height: 44px;
   }
 }

@@ -42,7 +42,10 @@ export function RelationshipMap({
       </div>
       {table ? (
         <div className="table-scroll">
-          <table aria-label="Filtered service relationships">
+          <table
+            className="stacked-table"
+            aria-label="Filtered service relationships"
+          >
             <thead>
               <tr>
                 <th>Seller</th>
@@ -54,10 +57,10 @@ export function RelationshipMap({
             <tbody>
               {shown.map((p) => (
                 <tr key={p.id}>
-                  <td>{buy ? p.name : company}</td>
-                  <td>{buy ? company : p.name}</td>
-                  <td>{p.categories.join(", ")}</td>
-                  <td>
+                  <td data-label="Seller">{buy ? p.name : company}</td>
+                  <td data-label="Buyer">{buy ? company : p.name}</td>
+                  <td data-label="Categories">{p.categories.join(", ")}</td>
+                  <td data-label="Services">
                     <a href={"#pair-" + p.id} className="text-link">
                       View {p.count}
                     </a>

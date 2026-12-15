@@ -3,8 +3,20 @@
   grid-template-columns: 1.08fr 1fr;
   min-height: 100svh;
 }
+.engraving {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 42%;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -1;
+}
 .login-story {
-  background: #eef3fd;
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
   display: flex;
   flex-direction: column;
   padding: 40px clamp(40px, 5vw, 96px);
@@ -31,7 +43,7 @@
   margin: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: white;
+  background: var(--panel);
   box-shadow:
     0 12px 32px #0000000a,
     0 1px 3px #0000000a;
@@ -47,8 +59,8 @@
   gap: 12px;
 }
 .invoice-example figcaption {
-  background: var(--blue);
-  color: white;
+  background: var(--action);
+  color: var(--on-action);
   padding: 16px 24px;
   font-weight: 500;
 }
@@ -82,7 +94,7 @@
   text-align: right;
 }
 .invoice-line {
-  border-block: 1px dashed #c7cedc;
+  border-block: 1px dashed var(--field-line);
   color: var(--secondary);
   font-size: 0.8125rem;
   flex-wrap: wrap;
@@ -96,7 +108,11 @@
   font-size: 1.5rem;
   font-weight: 500;
 }
+.invoice-example:hover .invoice-sum svg {
+  transform: rotate(10deg);
+}
 .invoice-sum svg {
+  transition: transform 0.5s var(--ease);
   width: 108px;
   max-width: 34%;
   color: var(--blue);
@@ -104,8 +120,8 @@
 .login-form-section {
   display: grid;
   place-items: center;
-  background: white;
-  padding: 40px;
+  background: var(--panel);
+  padding: 84px 40px 48px;
 }
 .login-form-wrap {
   width: 100%;
@@ -144,8 +160,7 @@
   .login-page {
     grid-template-columns: 1fr 1fr;
   }
-  .login-story,
-  .login-form-section {
+  .login-story {
     padding: 28px;
   }
   .invoice-pair,

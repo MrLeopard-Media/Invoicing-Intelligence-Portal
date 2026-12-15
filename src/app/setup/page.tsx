@@ -1,21 +1,23 @@
+import { redirect } from "next/navigation";
+import { ThemeSwitch } from "@/components/theme";
 import Link from "next/link";
 import { Brand } from "@/components/shell";
 import { Database, CheckCircle2, Circle } from "lucide-react";
 import { supabaseConfigured } from "@/lib/config";
 export default function Setup() {
+  if (supabaseConfigured()) redirect("/dashboard");
   return (
     <main className="setup-page">
+      <div className="appearance">
+        <ThemeSwitch />
+      </div>
       <Brand />
       <section className="setup-content">
         <span className="setup-icon">
           <Database size={30} />
         </span>
         <p className="eyebrow">Workspace setup</p>
-        <h1>
-          Workspace setup
-          <br />
-          Connection pending
-        </h1>
+        <h1>Connection pending</h1>
         <p>
           The application is prepared for Supabase. Your project owner needs to
           finish the database connection before you can sign in.
@@ -30,7 +32,7 @@ export default function Setup() {
             <span>Invoice checks and review history</span>
           </div>
           <div>
-            {supabaseConfigured() ? <CheckCircle2 /> : <Circle />}
+            <Circle />
             <span>Configure the workspace connection</span>
           </div>
           <div>

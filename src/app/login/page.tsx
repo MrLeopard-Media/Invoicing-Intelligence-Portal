@@ -1,3 +1,4 @@
+import { ThemeSwitch } from "@/components/theme";
 import "./login.css";
 import Link from "next/link";
 import { InvoiceExample } from "@/components/invoice-example";
@@ -13,7 +14,25 @@ export default async function Login({
   const params = await searchParams;
   return (
     <main className="login-page">
+      <div className="appearance">
+        <ThemeSwitch />
+      </div>
       <section className="login-story">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 720 350"
+          preserveAspectRatio="none"
+          className="engraving"
+          fill="none"
+        >
+          {Array.from({ length: 36 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-5 ${125 + i * 5} C 210 ${390 - i * 9},510 ${-60 + i * 13},725 ${24 + i * 4}`}
+              stroke={i < 18 ? "var(--blue)" : "var(--teal)"}
+            />
+          ))}
+        </svg>
         <Brand />
         <div className="login-feature">
           <h1>Check invoices between companies</h1>

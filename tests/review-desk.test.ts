@@ -24,6 +24,8 @@ test("empty desk distinguishes administrator onboarding from member access", () 
   assert.doesNotMatch(member, /Import companies|NaN|Infinity/);
   const admin = renderDesk([], true);
   assert.match(admin, /Add a seller and buyer/);
+  assert.match(admin, /href="\/companies\/new"/);
+  assert.doesNotMatch(member, /href="\/companies\/new"/);
   assert.match(admin, /href="\/companies\/import"/);
   assert.doesNotMatch(admin, /NaN|Infinity/);
 });
@@ -50,4 +52,13 @@ test("summary includes all loaded checks while the ledger shows seven recent rep
   assert.match(html, /Mapped <b>9/);
   assert.match(html, /href="\/checks\/6"/);
   assert.doesNotMatch(html, /href="\/checks\/7"/);
+});
+
+test("recent filters count only the rows on screen and keep private notes out of the desk", () => {
+  const rows = initialChecks();
+  rows[0].note = "Private decision notes";
+  const html = renderDesk(rows);
+  assert.match(html, /Filter displayed checks/);
+  assert.match(html, /3 of 3/);
+  assert.doesNotMatch(html, /Private decision notes/);
 });

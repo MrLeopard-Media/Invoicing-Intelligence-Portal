@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./workflow.css";
 import "./desk.css";
+import "./navigation.css";
 export const metadata: Metadata = {
   title: {
     default: "Interlink · Invoicing Intelligence",
@@ -19,7 +20,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Resolve appearance before paint without making public pages dynamic. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t;try{t=localStorage.getItem("interlink-theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"})()`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

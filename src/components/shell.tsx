@@ -13,9 +13,14 @@ export function Brand() {
         fill="currentColor"
         aria-hidden="true"
       >
-        <path d="M16 1 31 9 16 17 1 9Z M1 16l5-2.67L16 18.67l10-5.34L31 16l-15 8Z M1 23l5-2.67L16 25.67l10-5.34L31 23l-15 8Z" />
+        <path d="M16 1 31 9 16 17 1 9Z" />
+        <path opacity=".83" d="M1 16l5-2.67L16 18.67l10-5.34L31 16l-15 8Z" />
+        <path
+          fill="var(--teal)"
+          d="M1 23l5-2.67L16 25.67l10-5.34L31 23l-15 8Z"
+        />
       </svg>
-      interlink
+      <span>interlink</span>
     </div>
   );
 }
@@ -34,8 +39,11 @@ export function Shell({
         Skip to content
       </a>
       <aside className="sidebar">
-        <Brand />
-        <Navigation admin={context.member.role === "admin"} preview={preview} />
+        <Navigation
+          brand={<Brand />}
+          admin={context.member.role === "admin"}
+          preview={preview}
+        />
         <div className="sidebar-bottom">
           <div className="user-block">
             <div className="avatar">
