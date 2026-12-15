@@ -1,17 +1,26 @@
 import { demoMode } from "@/lib/config";
-import { Layers3, LogOut, ChevronRight } from "lucide-react";
+import { Building2, LogOut, ShieldCheck } from "lucide-react";
 import { logout } from "@/app/actions";
 import { Navigation } from "./navigation";
 import type { Context } from "@/lib/types";
 export function Brand() {
   return (
     <div className="brand">
-      <span className="brand-mark">
-        <Layers3 size={22} />
-      </span>
-      <div>
-        interlink<span>INVOICING INTELLIGENCE</span>
-      </div>
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M16 1 31 9 16 17 1 9Z" />
+        <path opacity=".83" d="M1 16l5-2.67L16 18.67l10-5.34L31 16l-15 8Z" />
+        <path
+          fill="var(--teal)"
+          d="M1 23l5-2.67L16 25.67l10-5.34L31 23l-15 8Z"
+        />
+      </svg>
+      <span>interlink</span>
     </div>
   );
 }
@@ -30,23 +39,18 @@ export function Shell({
         Skip to content
       </a>
       <aside className="sidebar">
-        <Brand />
-        <div className="workspace-chip">
-          <span className="workspace-icon">{context.workspace.name[0]}</span>
-          <div>
-            <strong>{context.workspace.name}</strong>
-            <span>Company workspace</span>
-          </div>
-        </div>
-        <p className="nav-label">WORKSPACE</p>
-        <Navigation admin={context.member.role === "admin"} preview={preview} />
+        <Navigation
+          brand={<Brand />}
+          admin={context.member.role === "admin"}
+          preview={preview}
+        />
         <div className="sidebar-bottom">
           <div className="user-block">
             <div className="avatar">
               {context.member.email.slice(0, 2).toUpperCase()}
             </div>
             <div className="grow">
-              <strong>
+              <strong title={context.member.email}>
                 {context.member.display_name || context.member.email}
               </strong>
               <span>
@@ -68,17 +72,17 @@ export function Shell({
       <div className="main-column">
         <header className="topbar">
           <div className="breadcrumb">
-            Workspace
-            <ChevronRight size={14} />
-            <strong>Company intelligence</strong>
+            <Building2 />
+            <strong>{context.workspace.name}</strong>
           </div>
           <div className="topbar-right">
             <span className="environment">
+              <ShieldCheck />
               {preview
-                ? "SAMPLE PREVIEW"
+                ? "Sample preview"
                 : context.member.role === "admin"
-                  ? "ADMINISTRATOR"
-                  : "MEMBER"}
+                  ? "Administrator"
+                  : "Member"}
             </span>
             {!preview && (
               <form className="mobile-only" action={logout}>
@@ -93,7 +97,7 @@ export function Shell({
           {preview && (
             <div className="notice preview-notice">
               Read-only design preview · All companies and figures below are
-              synthetic. Supabase setup is pending.
+              synthetic.
             </div>
           )}
           {demoMode() && (
@@ -105,7 +109,7 @@ export function Shell({
           {children}
         </main>
         <footer className="app-footer">
-          Interlink <span>Company intelligence, with context.</span>
+          Interlink <span>Inter-company invoicing</span>
         </footer>
       </div>
     </div>

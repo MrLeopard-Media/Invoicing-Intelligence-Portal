@@ -1,7 +1,11 @@
 "use client";
+import { ThemeSwitch } from "@/components/theme";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
     <main className="standalone">
+      <div className="appearance">
+        <ThemeSwitch />
+      </div>
       <div className="panel">
         <p className="eyebrow">Connection interrupted</p>
         <h1>We couldn’t load your workspace.</h1>

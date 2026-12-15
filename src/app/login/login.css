@@ -1,0 +1,212 @@
+.login-page {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  min-height: 100svh;
+}
+.engraving {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 42%;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -1;
+}
+.login-story {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 40px clamp(40px, 5vw, 96px);
+}
+.login-feature {
+  max-width: 520px;
+  margin: auto;
+  padding: 48px 0;
+}
+.login-feature h1 {
+  font-size: clamp(2.5rem, 3.8vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.login-feature > p {
+  font-size: 1.0625rem;
+  color: var(--secondary);
+  margin: 16px 0 36px;
+  max-width: 440px;
+}
+.invoice-example {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow:
+    0 12px 32px #0000000a,
+    0 1px 3px #0000000a;
+  border: 1px solid #0000000d;
+}
+.invoice-example figcaption,
+.invoice-line,
+.invoice-sum,
+.invoice-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.invoice-example figcaption {
+  background: var(--action);
+  color: var(--on-action);
+  padding: 16px 24px;
+  font-weight: 500;
+}
+.invoice-example figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+.invoice-pair,
+.invoice-line,
+.invoice-sum {
+  margin-inline: 24px;
+  padding-block: 20px;
+}
+.invoice-pair {
+  font-weight: 500;
+}
+.invoice-pair svg {
+  color: var(--blue);
+}
+.invoice-pair span,
+.invoice-sum div {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+.invoice-pair > div:last-child,
+.invoice-sum div {
+  text-align: right;
+}
+.invoice-line {
+  border-block: 1px dashed var(--field-line);
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  flex-wrap: wrap;
+}
+.invoice-line span {
+  font-weight: 500;
+}
+.invoice-sum strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.invoice-example:hover .invoice-sum svg {
+  transform: rotate(10deg);
+}
+.invoice-sum svg {
+  transition: transform 0.5s var(--ease);
+  width: 108px;
+  max-width: 34%;
+  color: var(--blue);
+}
+.login-form-section {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  padding: 84px 40px 48px;
+}
+.login-form-wrap {
+  width: 100%;
+  max-width: 392px;
+}
+.login-form-wrap > .brand {
+  display: none;
+}
+.login-form-wrap h2 {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+.login-intro {
+  margin: 8px 0 28px;
+}
+.login-form-wrap .form-stack {
+  gap: 16px;
+}
+.login-form-wrap :is(input, .button) {
+  min-height: 44px;
+}
+.login-form-wrap .small {
+  text-align: center;
+  font-size: 0.8125rem;
+}
+.sample-entry {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.sample-entry p {
+  margin: 8px 0 0;
+}
+@media (max-width: 960px) {
+  .login-page {
+    grid-template-columns: 1fr 1fr;
+  }
+  .login-story {
+    padding: 28px;
+  }
+  .invoice-pair,
+  .invoice-line,
+  .invoice-sum {
+    margin-inline: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .login-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .login-form-section {
+    order: -1;
+    padding: 32px 20px;
+    min-height: 100svh;
+  }
+  .login-story > .brand {
+    display: none;
+  }
+  .login-form-wrap > .brand {
+    display: flex;
+    margin-bottom: 40px;
+  }
+  .login-story {
+    padding: 40px 20px;
+  }
+  .login-feature {
+    padding: 0;
+  }
+  .login-feature h1 {
+    font-size: 2rem;
+  }
+  .login-feature > p {
+    font-size: 0.9375rem;
+    margin-bottom: 24px;
+  }
+  .invoice-example figcaption {
+    padding: 16px;
+  }
+  .invoice-pair {
+    font-size: 0.8125rem;
+    gap: 8px;
+  }
+  .invoice-sum strong {
+    font-size: 1.25rem;
+  }
+}

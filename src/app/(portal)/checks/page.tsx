@@ -16,7 +16,6 @@ export default async function Checks({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">PRE-FLIGHT</p>
           <h1>Invoice checks</h1>
           <p>Review proposed transactions and their saved evidence.</p>
         </div>
@@ -34,11 +33,11 @@ export default async function Checks({
           </div>
         ) : (
           <div className="table-scroll">
-            <table>
+            <table className="stacked-table">
               <thead>
                 <tr>
                   <th>Seller → Buyer</th>
-                  <th>Total</th>
+                  <th className="numeric">Total</th>
                   <th>Mapping</th>
                   <th>Review</th>
                   <th>Recorded</th>
@@ -47,22 +46,24 @@ export default async function Checks({
               <tbody>
                 {rows.map((c) => (
                   <tr key={c.id}>
-                    <td>
+                    <td data-label="Seller → Buyer">
                       <Link className="text-link" href={"/checks/" + c.id}>
                         {c.report.seller} → {c.report.buyer}
                       </Link>
                     </td>
-                    <td>{money(c.report.total, c.report.currency)}</td>
-                    <td>
+                    <td data-label="Total" className="numeric">
+                      {money(c.report.total, c.report.currency)}
+                    </td>
+                    <td data-label="Mapping">
                       {findings[c.report.status]}
                       {c.stale ? " · Outdated" : ""}
                     </td>
-                    <td>
+                    <td data-label="Review">
                       <span className="badge">
                         {c.decision ? decisions[c.decision] : "Pending"}
                       </span>
                     </td>
-                    <td>{c.created_at.slice(0, 10)}</td>
+                    <td data-label="Recorded">{c.created_at.slice(0, 10)}</td>
                   </tr>
                 ))}
               </tbody>

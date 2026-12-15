@@ -26,7 +26,7 @@ export default async function EditCompany({
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">COMPANY PROFILE</p>
+          <p className="eyebrow">Company profile</p>
           <h1>Edit {c.legal_name}</h1>
           <p>Save a new revision of the company’s registered details.</p>
         </div>

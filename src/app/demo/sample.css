@@ -1,25 +1,11 @@
-.sample .topbar .text-button,
-.sample .topbar .text-link {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.sample-label {
-  font-size: 0.8rem;
-  color: #31558c;
-}
-.sample .sample-alert {
-  color: #955000;
-  background: #fff2dd;
-}
 .sample .sample-search {
   max-width: 320px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 .sample-company {
-  padding: 18px 24px;
+  padding: 16px 24px;
   border-top: 1px solid var(--line);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 .sample-company summary {
   display: flex;
@@ -46,25 +32,57 @@
 .sample .preserve {
   overflow-wrap: anywhere;
 }
-.sample .sidebar .user-block strong {
-  max-width: 160px;
-}
 .sample .topbar-right {
-  gap: 10px;
+  gap: 8px;
 }
-@media (max-width: 420px) {
-  .sample .topbar {
-    padding: 0 10px;
+@media (max-width: 1040px) {
+  .sample .breadcrumb {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    flex: 1;
   }
-  .sample .topbar-right {
+  .sample .breadcrumb > span {
+    flex-basis: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 640px) {
+  .sample .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
     gap: 4px;
   }
-  .sample .topbar svg {
+  .sample .breadcrumb {
+    display: contents;
+  }
+  .sample .breadcrumb > svg {
     display: none;
   }
-  .sample .topbar .text-link,
-  .sample .topbar .text-button,
-  .sample-label {
-    font-size: 0.74rem;
+  .sample .breadcrumb > span {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .sample .topbar-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sample .topbar-right :is(button, a) {
+    gap: 4px;
+    padding-inline: 0;
+  }
+  .sample-company {
+    padding: 16px;
+  }
+  .sample .sample-search {
+    font-size: 1rem;
+    max-width: none;
+  }
+}
+@media (max-width: 380px) {
+  .sample .topbar svg {
+    display: none;
   }
 }

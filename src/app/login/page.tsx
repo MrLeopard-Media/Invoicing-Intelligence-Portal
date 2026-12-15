@@ -1,5 +1,7 @@
+import { ThemeSwitch } from "@/components/theme";
+import "./login.css";
 import Link from "next/link";
-import { Layers3, ShieldCheck, Building2, FileCheck2 } from "lucide-react";
+import { InvoiceExample } from "@/components/invoice-example";
 import { Brand } from "@/components/shell";
 import { LoginForm } from "@/components/forms";
 import { openSample } from "@/app/actions";
@@ -12,41 +14,42 @@ export default async function Login({
   const params = await searchParams;
   return (
     <main className="login-page">
+      <div className="appearance">
+        <ThemeSwitch />
+      </div>
       <section className="login-story">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 720 350"
+          preserveAspectRatio="none"
+          className="engraving"
+          fill="none"
+        >
+          {Array.from({ length: 36 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-5 ${125 + i * 5} C 210 ${390 - i * 9},510 ${-60 + i * 13},725 ${24 + i * 4}`}
+              stroke={i < 18 ? "var(--blue)" : "var(--teal)"}
+            />
+          ))}
+        </svg>
         <Brand />
-        <div>
-          <p className="eyebrow">CLARITY ACROSS EVERY COMPANY</p>
-          <h1>
-            Better context.
-            <br />
-            Better decisions.
-          </h1>
+        <div className="login-feature">
+          <h1>Check invoices between companies</h1>
           <p>
-            A connected workspace for your company network, service
-            relationships, and invoicing intelligence.
+            Match each service to a seller and buyer, check the amounts and
+            record your decision.
           </p>
-          <div className="login-orbit" aria-hidden="true">
-            <Layers3 size={58} />
-            <span className="orbit o1">
-              <Building2 />
-            </span>
-            <span className="orbit o2">
-              <ShieldCheck />
-            </span>
-            <span className="orbit o3">
-              <FileCheck2 />
-            </span>
-          </div>
+          <InvoiceExample />
         </div>
-        <p className="story-footer">
-          Every relationship has a reason. Every decision has a record.
-        </p>
       </section>
       <section className="login-form-section">
         <div className="login-form-wrap">
-          <span className="badge">SECURE WORKSPACE</span>
-          <h2>Welcome back.</h2>
-          <p className="login-intro">Sign in to manage your company network.</p>
+          <Brand />
+          <h2>Sign in to Interlink</h2>
+          <p className="login-intro">
+            Use the email address on your workspace invitation
+          </p>
           {!supabaseConfigured() && (
             <p className="notice">
               Your workspace is being connected to Supabase.{" "}
@@ -76,17 +79,12 @@ export default async function Login({
                   Open sample workspace
                 </Link>
                 <p className="small">
-                  Try a sample administrator account with fictional data. No
-                  password needed.
+                  Explore fictional records without a password.
                 </p>
               </div>
             </>
           )}
         </div>
-        <p className="login-footer">
-          <ShieldCheck size={15} />
-          Company-scoped access · Protected company records
-        </p>
       </section>
     </main>
   );

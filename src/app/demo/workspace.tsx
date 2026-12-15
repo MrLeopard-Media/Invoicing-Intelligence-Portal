@@ -1,17 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import {
-  Building2,
-  ClipboardCheck,
-  LayoutDashboard,
-  Network,
-  ShieldCheck,
-  ArrowUpRight,
-  Plus,
-  RotateCcw,
-  LogOut,
-} from "lucide-react";
+import { FlaskConical, Plus, RotateCcw, LogOut } from "lucide-react";
+import { ReviewDesk, CheckLedger } from "@/components/review-desk";
 import { CheckForm } from "@/components/check-form";
 import { RelationshipMap } from "@/components/relationship-map";
 import { ExportReport } from "@/components/report";
@@ -30,14 +21,8 @@ import {
   sampleAccount,
 } from "@/lib/sample";
 
-const sections = [
-  ["overview", "Overview", LayoutDashboard],
-  ["companies", "Companies", Building2],
-  ["services", "Service network", Network],
-  ["checks", "Invoice checks", ClipboardCheck],
-  ["admin", "Admin", ShieldCheck],
-] as const;
-type Page = (typeof sections)[number][0] | "new" | "report";
+import { Navigation, type Section } from "@/components/navigation";
+type Page = Section | "new" | "report";
 const byId = (id: string) => companies.find((c) => c.id === id)!;
 type Decision = NonNullable<Check["decision"]>;
 
@@ -52,7 +37,6 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
   const [error, setError] = useState("");
   const [member, setMember] = useState(true);
   const pending = records.filter((r) => !r.decision);
-  const flagged = pending.filter((r) => r.report.status === "exceptions");
   const current = records.find((r) => r.id === reportId);
   const active = page === "report" || page === "new" ? "checks" : page;
 
@@ -60,6 +44,7 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
     setQuery("");
     setError("");
     setPage(next);
+    document.getElementById("main")?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
   function start(seller = companies[0].id, target = "") {
@@ -110,66 +95,17 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
       New invoice check
     </button>
   );
-  const list = (rows: Check[]) => (
-    <div className="recent-list">
-      {rows.map((c) => (
-        <a key={c.id} href="#main" onClick={() => show(c.id)}>
-          <span className="company-logo">
-            <ArrowUpRight size={18} />
-          </span>
-          <div className="grow">
-            <strong>
-              {c.report.seller} → {c.report.buyer}
-            </strong>
-            <span>
-              {money(c.report.total, c.report.currency)} ·{" "}
-              {c.created_at.slice(0, 10)}
-            </span>
-          </div>
-          <span
-            className={
-              "badge " +
-              (c.decision === "reviewed"
-                ? "green"
-                : c.report.status === "exceptions"
-                  ? "sample-alert"
-                  : "")
-            }
-          >
-            {c.decision ? decisions[c.decision] : findings[c.report.status]}
-          </span>
-        </a>
-      ))}
-    </div>
-  );
   return (
     <div className="app-shell sample">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <aside className="sidebar">
-        {brand}
-        <div className="workspace-chip">
-          <span className="workspace-icon">S</span>
-          <div>
-            <strong>Sample workspace</strong>
-            <span>Fictional companies</span>
-          </div>
-        </div>
-        <p className="nav-label">WORKSPACE</p>
-        <nav aria-label="Sample navigation">
-          {sections.map(([id, name, Icon]) => (
-            <a
-              key={id}
-              href="#main"
-              aria-current={active === id ? "page" : undefined}
-              onClick={() => go(id)}
-            >
-              <Icon size={19} />
-              {name}
-            </a>
-          ))}
-        </nav>
+        <Navigation
+          brand={brand}
+          admin
+          sample={{ active, go, start: () => start() }}
+        />
         <div className="sidebar-bottom">
           <div className="user-block">
             <div className="avatar">DE</div>
@@ -182,7 +118,11 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
       </aside>
       <div className="main-column">
         <header className="topbar">
-          <strong className="sample-label">Sample account</strong>
+          <div className="breadcrumb">
+            <FlaskConical />
+            <strong>Sample workspace</strong>
+            <span>Use fictional data only. Refreshing resets changes.</span>
+          </div>
           <div className="topbar-right">
             <button
               className="text-button"
@@ -199,109 +139,20 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
           </div>
         </header>
         <main id="main" className="main-content" tabIndex={-1}>
-          <p className="notice preview-notice">
-            Demo only · Use fictional information. Changes stay in this tab and
-            reset on refresh.
-          </p>
           {page === "overview" && (
-            <>
-              <div className="page-heading">
-                <div>
-                  <p className="eyebrow">WORKSPACE OVERVIEW</p>
-                  <h1>Invoice review desk</h1>
-                  <p>
-                    Track company relationships and check proposed transactions.
-                  </p>
-                </div>
-                {newButton}
-              </div>
-              <section className="directory-stats desk">
-                <div>
-                  <span className="metric-icon">
-                    <Building2 size={21} />
-                  </span>
-                  <div>
-                    <strong>{companies.length}</strong>
-                    <span>Active companies</span>
-                  </div>
-                </div>
-                <div>
-                  <span className="metric-icon violet">
-                    <ClipboardCheck size={21} />
-                  </span>
-                  <div>
-                    <strong>{pending.length}</strong>
-                    <span>Pending review</span>
-                  </div>
-                </div>
-                <div>
-                  <span className="metric-icon amber">
-                    <Network size={21} />
-                  </span>
-                  <div>
-                    <strong>{flagged.length}</strong>
-                    <span>Pending with exceptions</span>
-                  </div>
-                </div>
-              </section>
-              <div className="dashboard-grid">
-                <section className="panel">
-                  <div className="panel-toolbar">
-                    <div>
-                      <h2>Recent checks</h2>
-                      <p>Latest proposals and review decisions</p>
-                    </div>
-                    <button
-                      className="text-button"
-                      onClick={() => go("checks")}
-                    >
-                      View history →
-                    </button>
-                  </div>
-                  {list(records.slice(0, 7))}
-                </section>
-                <aside>
-                  <section className="panel desk-links">
-                    <h2>Quick actions</h2>
-                    <a href="#main" onClick={() => network(companies[0].id)}>
-                      <Network size={18} />
-                      Find a service <ArrowUpRight size={16} />
-                    </a>
-                    <a href="#main" onClick={() => go("companies")}>
-                      <Building2 size={18} />
-                      Browse companies <ArrowUpRight size={16} />
-                    </a>
-                    <a
-                      href="#main"
-                      onClick={() => start(companies[0].id, companies[1].id)}
-                    >
-                      <ClipboardCheck size={18} />
-                      Try a mapped pair <ArrowUpRight size={16} />
-                    </a>
-                  </section>
-                  <section className="panel">
-                    <div className="panel-toolbar">
-                      <h2>Company shortcuts</h2>
-                    </div>
-                    <div className="recent-list">
-                      {companies.map((c) => (
-                        <a
-                          key={c.id}
-                          href="#main"
-                          onClick={() => network(c.id)}
-                        >
-                          <span className="company-logo">{c.country}</span>
-                          <div className="grow">
-                            <strong>{c.name}</strong>
-                            <span>Service network</span>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </section>
-                </aside>
-              </div>
-            </>
+            <ReviewDesk
+              companies={companies}
+              records={records}
+              admin
+              newButton={newButton}
+              sample={{
+                show,
+                network,
+                history: () => go("checks"),
+                companies: () => go("companies"),
+                mapped: () => start(companies[0].id, companies[1].id),
+              }}
+            />
           )}
           {page === "companies" && (
             <>
@@ -320,7 +171,7 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
                     onChange={(e) => setQuery(e.target.value)}
                   />
                 </div>
-                <div className="recent-list">
+                <div className="sample-directory">
                   {companies
                     .filter((c) =>
                       [c.name, c.country, c.activity, c.registration]
@@ -376,7 +227,7 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
                 <div className="panel-toolbar">
                   <h2>Check history · {records.length}</h2>
                 </div>
-                {list(records)}
+                <CheckLedger rows={records} show={show} />
               </section>
             </>
           )}
@@ -451,7 +302,7 @@ export function SampleWorkspace({ brand }: { brand: ReactNode }) {
                 <div className="service-row">
                   <div className="row-title">
                     <strong>reviewer@example.test</strong>
-                    <span className="badge">
+                    <span className={member ? "badge green" : "badge"}>
                       {member ? "Active" : "Disabled"}
                     </span>
                   </div>
@@ -511,7 +362,6 @@ function SampleNetwork({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">SELL & BUY</p>
           <h1>Service network</h1>
         </div>
       </div>
@@ -582,7 +432,7 @@ function SampleReport({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">SAMPLE INVOICE CHECK</p>
+          <p className="eyebrow">Sample invoice check</p>
           <h1>{money(r.total, r.currency)}</h1>
           <p>
             {r.seller} → {r.buyer}
