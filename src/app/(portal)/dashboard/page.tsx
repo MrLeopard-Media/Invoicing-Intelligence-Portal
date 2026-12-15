@@ -1,151 +1,162 @@
 import Link from "next/link";
 import {
   Building2,
+  ArrowUpRight,
+  ClipboardCheck,
+  Network,
   Plus,
-  ShieldCheck,
-  FileCheck2,
-  Layers3,
 } from "lucide-react";
 import { requireContext } from "@/lib/auth";
-import { supabase } from "@/lib/supabase/server";
-import type { CompanyList } from "@/lib/types";
+import { directory, checks } from "@/lib/queries";
+import { decisions, findings, money } from "@/lib/portal";
 export default async function Dashboard() {
-  const context = await requireContext();
-  const { data, error } = await (await supabase()).rpc("portal_list_companies");
-  if (error) throw new Error("Could not load companies");
-  const list = data as CompanyList;
+  const [ctx, entities, records] = await Promise.all([
+    requireContext(),
+    directory(),
+    checks(),
+  ]);
+  const own = entities.filter((e) => e.assigned),
+    pending = records.filter((c) => !c.decision),
+    flagged = pending.filter((c) => c.stale || c.report.status !== "mapped");
+  const admin = ctx.member.role === "admin";
   return (
     <>
       <div className="page-heading">
         <div>
           <p className="eyebrow">WORKSPACE OVERVIEW</p>
-          <h1>A clearer view of your companies.</h1>
-          <p>Build the foundation for informed inter-company decisions.</p>
+          <h1>Invoice review desk</h1>
+          <p>Track company relationships and check proposed transactions.</p>
         </div>
-        <Link className="button secondary" href="/companies">
-          View directory
-        </Link>
-      </div>
-      <section className="welcome-panel">
-        <div>
-          <span className="badge light">FOUNDATION RELEASE</span>
-          <h2>
-            Your network.
-            <br />
-            Connected by context.
-          </h2>
-          <p>
-            Bring your entities into one workspace. Keep company profiles
-            accurate and give your team the access they need.
-          </p>
-          <Link
-            href={
-              context.member.role === "admin" ? "/companies/new" : "/companies"
-            }
-            className="button white"
-          >
+        {own.length && entities.length > 1 ? (
+          <Link className="button primary" href="/checks/new">
             <Plus size={17} />
-            {context.member.role === "admin"
-              ? "Add a company"
-              : "Explore companies"}
+            New invoice check
           </Link>
+        ) : admin ? (
+          <Link className="button primary" href="/companies/new">
+            Add company
+          </Link>
+        ) : null}
+      </div>
+      <section className="directory-stats desk">
+        <div>
+          <span className="metric-icon">
+            <Building2 size={21} />
+          </span>
+          <div>
+            <strong>{own.length}</strong>
+            <span>Active companies in scope</span>
+          </div>
         </div>
-        <div className="network-art" aria-hidden="true">
-          <div className="network-ring" />
-          <span className="node center">
-            <Layers3 size={33} />
+        <div>
+          <span className="metric-icon violet">
+            <ClipboardCheck size={21} />
           </span>
-          <span className="node n1">
-            <Building2 />
+          <div>
+            <strong>{pending.length}</strong>
+            <span>Pending in latest {records.length} checks</span>
+          </div>
+        </div>
+        <div>
+          <span className="metric-icon amber">
+            <Network size={21} />
           </span>
-          <span className="node n2">
-            <ShieldCheck />
-          </span>
-          <span className="node n3">
-            <FileCheck2 />
-          </span>
-          <span className="node n4">
-            <Building2 />
-          </span>
+          <div>
+            <strong>{flagged.length}</strong>
+            <span>Pending with exceptions</span>
+          </div>
         </div>
       </section>
       <div className="dashboard-grid">
         <section className="panel">
           <div className="panel-toolbar">
             <div>
-              <h2>Recent companies</h2>
-              <p>
-                {list.total} active {list.total === 1 ? "entity" : "entities"}{" "}
-                visible to you
-              </p>
+              <h2>Recent checks</h2>
+              <p>Latest proposals and review decisions</p>
             </div>
-            <Link href="/companies" className="text-link">
-              View all
+            <Link className="text-link" href="/checks">
+              View history →
             </Link>
           </div>
-          {list.data.length ? (
+          {!records.length ? (
+            <div className="empty-state">
+              <ClipboardCheck size={28} />
+              <h3>No proposals yet</h3>
+              <p>Start with two companies and a service mapping.</p>
+              <Link className="text-link" href="/services">
+                Open service network →
+              </Link>
+            </div>
+          ) : (
             <div className="recent-list">
-              {list.data.slice(0, 5).map((c) => (
-                <Link href={`/companies/${c.id}`} key={c.id}>
+              {records.slice(0, 7).map((c) => (
+                <Link href={"/checks/" + c.id} key={c.id}>
                   <span className="company-logo">
-                    {c.legal_name.slice(0, 2).toUpperCase()}
+                    <ArrowUpRight size={18} />
                   </span>
                   <div className="grow">
-                    <strong>{c.legal_name}</strong>
+                    <strong>
+                      {c.report.seller} → {c.report.buyer}
+                    </strong>
                     <span>
-                      {c.registration_number} · {c.registration_jurisdiction}
+                      {money(c.report.total, c.report.currency)} ·{" "}
+                      {c.created_at.slice(0, 10)}
                     </span>
                   </div>
-                  <span className="badge green">Active</span>
+                  <span className="badge">
+                    {c.decision
+                      ? decisions[c.decision]
+                      : c.stale
+                        ? "Outdated"
+                        : findings[c.report.status]}
+                  </span>
                 </Link>
               ))}
             </div>
-          ) : (
-            <div className="empty-state compact">
-              <Building2 size={28} />
-              <h3>No companies yet</h3>
-              <p>
-                {context.member.role === "admin"
-                  ? "Start by adding a registered legal entity."
-                  : "Companies will appear when your administrator assigns them."}
-              </p>
-            </div>
           )}
         </section>
-        <section className="panel next-panel">
-          <p className="eyebrow">WHAT’S AVAILABLE</p>
-          <h2>A secure starting point</h2>
-          <ul className="feature-list">
-            <li>
-              <ShieldCheck size={18} />
-              <div>
-                <strong>Controlled access</strong>
-                <span>Administrator and company-scoped user roles</span>
-              </div>
-            </li>
-            <li>
+        <aside>
+          <section className="panel desk-links">
+            <h2>Quick actions</h2>
+            <Link href="/services">
+              <Network size={18} />
+              Find a service <ArrowUpRight size={16} />
+            </Link>
+            <Link href="/companies">
               <Building2 size={18} />
-              <div>
-                <strong>Company management</strong>
-                <span>Registered profiles, revisions and archival</span>
-              </div>
-            </li>
-            <li>
-              <FileCheck2 size={18} />
-              <div>
-                <strong>Accountable changes</strong>
-                <span>Audit entries for every company and access change</span>
-              </div>
-            </li>
-          </ul>
-          <div className="up-next">
-            <span>Next milestone</span>
-            <p>
-              Catalog ingestion, relationship mapping and AI assessment
-              workflows.
-            </p>
-          </div>
-        </section>
+              Browse companies <ArrowUpRight size={16} />
+            </Link>
+            {admin && (
+              <Link href="/companies/import">
+                <Plus size={18} />
+                Import companies <ArrowUpRight size={16} />
+              </Link>
+            )}
+          </section>
+          <section className="panel">
+            <div className="panel-toolbar">
+              <h2>Company shortcuts</h2>
+            </div>
+            <div className="recent-list">
+              {own.slice(0, 5).map((e) => (
+                <Link key={e.id} href={"/services?company=" + e.id}>
+                  <span className="company-logo">{e.country}</span>
+                  <div className="grow">
+                    <strong>{e.name}</strong>
+                    <span>Service network</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            {!own.length && (
+              <p className="empty-state compact">
+                {admin
+                  ? "Add a company to get started."
+                  : "Ask an administrator for company access."}
+              </p>
+            )}
+          </section>
+        </aside>
       </div>
     </>
   );

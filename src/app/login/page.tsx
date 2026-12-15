@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Layers3, ShieldCheck, Building2, FileCheck2 } from "lucide-react";
 import { Brand } from "@/components/shell";
 import { LoginForm } from "@/components/forms";
-import { supabaseConfigured } from "@/lib/config";
+import { openSample } from "@/app/actions";
+import { demoMode, supabaseConfigured } from "@/lib/config";
 export default async function Login({
   searchParams,
 }: {
@@ -57,7 +58,19 @@ export default async function Login({
               This sign-in link is invalid or expired. Request a new link.
             </p>
           )}
-          <LoginForm configured={supabaseConfigured()} />
+          {demoMode() ? (
+            <form action={openSample}>
+              <p className="notice">
+                Local demonstration with synthetic records. Changes reset when
+                the demo stops. Email delivery is disabled.
+              </p>
+              <button className="button primary full">
+                Open sample workspace
+              </button>
+            </form>
+          ) : (
+            <LoginForm configured={supabaseConfigured()} />
+          )}
         </div>
         <p className="login-footer">
           <ShieldCheck size={15} />

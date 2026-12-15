@@ -5,7 +5,7 @@ import { z } from "zod";
 import { supabase } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/lib/auth";
-import { appOrigin, supabaseConfigured } from "@/lib/config";
+import { appOrigin, supabaseConfigured, demoMode } from "@/lib/config";
 import {
   companySchema,
   loginSchema,
@@ -179,4 +179,16 @@ export async function inviteMember(
     success:
       "Invitation sent. Company access can be assigned after they accept.",
   };
+}
+
+export async function openSample() {
+  if (!demoMode()) redirect("/login");
+  const client = await supabase();
+  const { error } = await client.auth.signInWithPassword({
+    email: "demo@example.test",
+    password: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+  });
+  if (error)
+    throw new Error("Restart the sample server to reset the workspace.");
+  redirect("/dashboard");
 }

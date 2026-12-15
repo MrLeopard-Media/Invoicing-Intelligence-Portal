@@ -1,6 +1,6 @@
 # Application foundation — December 12, 2026
 
-Implemented locally; hosted Supabase setup and live acceptance checks are pending. This document describes the actual first release of the code, rather than the full planned product.
+This is the historical first implementation. See the [V1 guide](V1.md) for the second migration, interactive demo and current deployment checklist.
 
 ## What exists
 

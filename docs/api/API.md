@@ -2,7 +2,21 @@
 
 Status: target REST design; these `/api/v1` endpoints are not implemented. The foundation currently uses Next.js Server Actions and [Supabase RPCs](../operations/FOUNDATION.md), with page-based company pagination and optimistic versions. The REST idempotency/cursor contract below is future work. Base path `/api/v1`. JSON over HTTPS; verified Supabase bearer token required except health. API derives user/workspace from validated membership, never from trusted client role fields. Standard users can act only on assigned seller/selected company; counterparty directory is a restricted projection.
 
-## Common behavior
+## Implemented V1 calls
+
+Next.js pages use server actions and authenticated Supabase RPCs. The [V1 guide](../operations/V1.md) describes input limits and scopes. See [SQL definitions](../../supabase/migrations/202612150001_portal.sql) for the exact JSON fields and grants.
+
+| Route | RPC or action | Outcome |
+| --- | --- | --- |
+| /companies/import | portal_registration_keys(), portal_import(p_request, p_profiles) | Admin duplicate preview and atomic import. Retry with the same UUID and payload. |
+| /services | portal_directory(), portal_services(p_company, p_buy) | Counterparty projection and scoped directional services. |
+| /services | portal_save_service(p_data), propose(input) | Admin versioned save or optional unsaved Gemini draft via server action. |
+| /admin | portal_history(p_rows) | Admin billing import. Omit rows for coverage summary. |
+| /checks/new | portal_submit_check(p_request, p_input) | Scoped seller, buyer, currency, integer minor-unit total and lines with id, version and amount. Returns a snapshot UUID. |
+| /checks and /checks/[id] | portal_checks(p_id, p_page) | Scoped snapshots and stale indicators, 25 per page. |
+| /checks/[id] | portal_review(p_id, p_decision, p_note) | One final admin decision per snapshot. Options are reviewed, rejected or needs_info. |
+
+## Planned REST behavior
 
 - UUID IDs. UTC ISO-8601 timestamps. Money is a decimal-string integer of minor units plus uppercase currency and exponent. Decimal arithmetic stays server-side.
 - Cursor pagination: `limit` 1–100 (default 25), opaque `cursor`; response `{data, next_cursor}`. Stable sort `(created_at,id)` or documented domain order.

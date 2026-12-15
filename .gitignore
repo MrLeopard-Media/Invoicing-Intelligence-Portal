@@ -11,3 +11,5 @@ coverage/
 *.tsbuildinfo
 supabase/.temp/
 supabase/.branches/
+public/pdf.worker.min.mjs
+.vercel/

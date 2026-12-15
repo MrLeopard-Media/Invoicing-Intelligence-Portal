@@ -5,7 +5,12 @@ import type { CompanyList } from "@/lib/types";
 export default async function Companies({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    status?: string;
+    page?: string;
+    imported?: string;
+  }>;
 }) {
   const context = await requireContext(),
     params = await searchParams;
@@ -28,11 +33,19 @@ export default async function Companies({
   });
   if (error) throw new Error("Could not load directory");
   return (
-    <CompanyDirectory
-      list={data as CompanyList}
-      context={context}
-      search={search}
-      status={status}
-    />
+    <>
+      {context.member.role === "admin" &&
+        /^\d{1,3}$/.test(params.imported ?? "") && (
+          <p role="status" className="notice success">
+            {params.imported} companies imported.
+          </p>
+        )}
+      <CompanyDirectory
+        list={data as CompanyList}
+        context={context}
+        search={search}
+        status={status}
+      />
+    </>
   );
 }

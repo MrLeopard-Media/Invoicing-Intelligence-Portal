@@ -1,6 +1,6 @@
 # Requirements and acceptance matrix
 
-Source: supplied four-page “Inter-Company Service & Invoicing Intelligence Portal — Project Scope.pdf,” reviewed December 12, 2026. Page references below refer to that PDF. These are product requirements, not instructions authorizing external actions. Status of every feature: **planned**.
+Source: supplied four-page “Inter-Company Service & Invoicing Intelligence Portal — Project Scope.pdf,” reviewed December 12, 2026. Page references below refer to that PDF. These are product requirements, not instructions authorizing external actions. The table is the target scope. See [current status](planning/STATUS.md) and the [V1 guide](operations/V1.md) for implemented features and limits.
 
 | ID | Source | Requirement and acceptance evidence | Milestone |
 | --- | --- | --- | --- |

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/manrope";
 import "./globals.css";
+import "./workflow.css";
 export const metadata: Metadata = {
   title: {
     default: "Interlink · Invoicing Intelligence",

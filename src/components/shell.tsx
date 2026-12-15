@@ -1,14 +1,5 @@
-import Link from "next/link";
-import {
-  Layers3,
-  LayoutDashboard,
-  Building2,
-  ShieldCheck,
-  LogOut,
-  Command,
-  LifeBuoy,
-  ChevronRight,
-} from "lucide-react";
+import { demoMode } from "@/lib/config";
+import { Layers3, LogOut, ChevronRight } from "lucide-react";
 import { logout } from "@/app/actions";
 import { Navigation } from "./navigation";
 import type { Context } from "@/lib/types";
@@ -41,7 +32,7 @@ export function Shell({
       <aside className="sidebar">
         <Brand />
         <div className="workspace-chip">
-          <span className="workspace-icon">M</span>
+          <span className="workspace-icon">{context.workspace.name[0]}</span>
           <div>
             <strong>{context.workspace.name}</strong>
             <span>Company workspace</span>
@@ -50,18 +41,14 @@ export function Shell({
         <p className="nav-label">WORKSPACE</p>
         <Navigation admin={context.member.role === "admin"} preview={preview} />
         <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <LifeBuoy size={19} />
-            <p>
-              Built on trust.<span>Clear records. Accountable decisions.</span>
-            </p>
-          </div>
           <div className="user-block">
             <div className="avatar">
               {context.member.email.slice(0, 2).toUpperCase()}
             </div>
             <div className="grow">
-              <strong>{context.member.display_name || "Your account"}</strong>
+              <strong>
+                {context.member.display_name || context.member.email}
+              </strong>
               <span>
                 {context.member.role === "admin"
                   ? "Administrator"
@@ -87,11 +74,19 @@ export function Shell({
           </div>
           <div className="topbar-right">
             <span className="environment">
-              {preview ? "SAMPLE PREVIEW" : "DEVELOPMENT"}
+              {preview
+                ? "SAMPLE PREVIEW"
+                : context.member.role === "admin"
+                  ? "ADMINISTRATOR"
+                  : "MEMBER"}
             </span>
-            <span className="topbar-avatar">
-              <Command size={17} />
-            </span>
+            {!preview && (
+              <form className="mobile-only" action={logout}>
+                <button aria-label="Sign out" className="icon-button">
+                  <LogOut size={18} />
+                </button>
+              </form>
+            )}
           </div>
         </header>
         <main id="main" className="main-content">
@@ -99,6 +94,12 @@ export function Shell({
             <div className="notice preview-notice">
               Read-only design preview · All companies and figures below are
               synthetic. Supabase setup is pending.
+            </div>
+          )}
+          {demoMode() && (
+            <div className="notice preview-notice">
+              Local demo · Synthetic records only. Changes reset when the demo
+              stops.
             </div>
           )}
           {children}

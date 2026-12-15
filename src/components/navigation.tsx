@@ -1,7 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, LayoutDashboard, ShieldCheck } from "lucide-react";
+import {
+  Building2,
+  Network,
+  ClipboardCheck,
+  LayoutDashboard,
+  ShieldCheck,
+} from "lucide-react";
 export function Navigation({
   admin,
   preview = false,
@@ -13,9 +19,9 @@ export function Navigation({
   const items = [
     { href: "/dashboard", label: "Overview", Icon: LayoutDashboard },
     { href: "/companies", label: "Companies", Icon: Building2 },
-    ...(admin
-      ? [{ href: "/admin", label: "Administration", Icon: ShieldCheck }]
-      : []),
+    { href: "/services", label: "Service network", Icon: Network },
+    { href: "/checks", label: "Invoice checks", Icon: ClipboardCheck },
+    ...(admin ? [{ href: "/admin", label: "Admin", Icon: ShieldCheck }] : []),
   ];
   return (
     <nav aria-label="Main navigation">

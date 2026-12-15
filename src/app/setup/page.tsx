@@ -12,9 +12,9 @@ export default function Setup() {
         </span>
         <p className="eyebrow">WORKSPACE SETUP</p>
         <h1>
-          A strong foundation.
+          Workspace setup
           <br />
-          Ready to connect.
+          Connection pending
         </h1>
         <p>
           The application is prepared for Supabase. Your project owner needs to
@@ -23,19 +23,19 @@ export default function Setup() {
         <div className="panel setup-checklist">
           <div>
             <CheckCircle2 />
-            <span>Application and company-management screens prepared</span>
+            <span>Company directory and service network</span>
           </div>
           <div>
             <CheckCircle2 />
-            <span>Database migration and access-control checks prepared</span>
+            <span>Invoice checks and review history</span>
           </div>
           <div>
             {supabaseConfigured() ? <CheckCircle2 /> : <Circle />}
-            <span>Connect the Supabase project and apply its migration</span>
+            <span>Configure the workspace connection</span>
           </div>
           <div>
             <Circle />
-            <span>Invite the first workspace administrator</span>
+            <span>Verify the database and invite the first administrator</span>
           </div>
         </div>
         <div className="heading-actions">

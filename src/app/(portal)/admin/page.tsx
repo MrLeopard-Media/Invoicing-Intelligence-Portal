@@ -1,3 +1,5 @@
+import { BillingHistory } from "@/components/history-import";
+import { demoMode } from "@/lib/config";
 import { requireAdmin } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { InviteForm, MemberForm } from "@/components/forms";
@@ -7,6 +9,8 @@ export default async function Administration() {
   const { data, error } = await (await supabase()).rpc("portal_admin_data");
   if (error) throw new Error("Could not load administration");
   const d = data as AdminData;
+  const history = await (await supabase()).rpc("portal_history");
+  if (history.error) throw new Error("Cannot load history.");
   return (
     <>
       <div className="page-heading">
@@ -17,13 +21,20 @@ export default async function Administration() {
         </div>
         <span className="badge">Administrator access</span>
       </div>
+      <BillingHistory summary={history.data} />
       <section className="panel detail-panel">
         <h2>Invite a team member</h2>
         <p>
           Send an invitation, then assign companies once their account is
           active.
         </p>
-        <InviteForm />
+        {demoMode() ? (
+          <p className="notice">
+            Invitations are disabled in this sample workspace.
+          </p>
+        ) : (
+          <InviteForm />
+        )}
       </section>
       <section className="panel">
         <div className="panel-toolbar">

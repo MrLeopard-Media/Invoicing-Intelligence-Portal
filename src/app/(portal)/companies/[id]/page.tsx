@@ -38,6 +38,11 @@ export default async function CompanyPage({
           </p>
         </div>
         <div className="heading-actions">
+          {!c.archived_at && (
+            <Link className="button secondary" href={"/services?company=" + id}>
+              Service network
+            </Link>
+          )}
           <span className={`badge ${c.archived_at ? "gray" : "green"}`}>
             {c.archived_at ? "Archived" : "Active"}
           </span>

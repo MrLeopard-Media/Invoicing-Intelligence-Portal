@@ -49,7 +49,8 @@ export const inviteSchema = z.object({
 export function safeNext(value: string | null, fallback = "/dashboard") {
   return value?.startsWith("/") &&
     !value.startsWith("//") &&
-    !value.includes("\\")
+    !value.includes("\\") &&
+    !/[\x00-\x1F\x7F]/.test(value)
     ? value
     : fallback;
 }

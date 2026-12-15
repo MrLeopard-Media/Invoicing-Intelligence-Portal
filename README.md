@@ -1,8 +1,8 @@
 # Inter-Company Service & Invoicing Intelligence Portal
 
-Updated December 12, 2026. **The local authentication, administration and company-management foundation is implemented. Hosted Supabase connection is pending.**
+Updated December 15, 2026. **Interlink V1 release candidate** is ready for local review. Hosted setup is pending in the organization account.
 
-The portal will help staff discover commercially supported seller/buyer relationships, maintain invoice description libraries, and assess proposed invoices against recorded evidence and review rules. It supports 10 to 1,000+ entities, company-scoped access, asynchronous AI processing, and auditable human decisions.
+Staff can look up seller and buyer relationships, maintain service descriptions, check invoice allocations against recorded mappings and billing history, and record human decisions. The [V1 guide and schema](docs/operations/V1.md) distinguish working features from the longer-term design. See [inputs for Leo](docs/LEO-INPUTS.md) for pilot decisions.
 
 ## Start here
 
@@ -24,11 +24,20 @@ User-selected plan: **December 22, 2026 pilot; January 9, 2027 full delivery**. 
 
 ## Technology recommendation
 
-The implemented foundation uses Next.js, TypeScript, custom CSS, Supabase Auth and PostgreSQL RPCs/RLS. A separate API/worker, private Storage, pgvector, Redis/BullMQ and Gemini remain planned for ingestion and AI workflows. See the [implemented foundation](docs/operations/FOUNDATION.md) for the exact current architecture and API surface.
+The implemented foundation uses Next.js, TypeScript, custom CSS, Supabase Auth and PostgreSQL RPCs/RLS. Gemini drafting is optional. Private Storage and asynchronous bulk processing remain planned. See the [implemented foundation](docs/operations/FOUNDATION.md) for the exact current architecture and API surface.
 
 ## Running the repository
 
-Use Node.js 22 or newer. Install and start:
+Use Node.js 22.13 or newer. For the interactive sample with synthetic data, run
+
+```sh
+npm ci
+npm run demo
+```
+
+Open [the sample workspace](http://127.0.0.1:3100/login). Changes reset on shutdown. The demo uses local PGlite and simulated authentication. Stop it before starting a separate dev instance.
+
+For a hosted Supabase connection, configure the values in .env.local before starting.
 
 ```sh
 npm ci
@@ -36,7 +45,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://127.0.0.1:3000`. Without configuration, the app shows setup status. `/preview` is a development-only visual sample with synthetic data; no database or authentication bypass is provided. Follow [Supabase setup](docs/operations/SUPABASE.md) to provision the project, apply the migration, configure Auth and invite the initial administrator.
+Open `http://127.0.0.1:3000`. Without configuration, the app shows setup status. `/preview` is a development-only visual sample with synthetic data; no database or authentication bypass is provided. Follow [Supabase setup](docs/operations/SUPABASE.md) to provision the project, apply both migrations, configure Auth and invite the initial administrator.
 
 ```sh
 npm test

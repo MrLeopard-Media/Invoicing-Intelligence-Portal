@@ -28,10 +28,15 @@ export function CompanyDirectory({
           </p>
         </div>
         {context.member.role === "admin" && !preview && (
-          <Link className="button primary" href="/companies/new">
-            <Plus size={17} />
-            Add company
-          </Link>
+          <div className="heading-actions">
+            <Link className="button secondary" href="/companies/import">
+              Import file
+            </Link>
+            <Link className="button primary" href="/companies/new">
+              <Plus size={17} />
+              Add company
+            </Link>
+          </div>
         )}
       </div>
       <div className="directory-stats">
@@ -237,10 +242,10 @@ export function CompanyDirectory({
       <div className="context-note">
         <span className="note-icon">i</span>
         <div>
-          <strong>Good intelligence starts with good company data.</strong>
+          <strong>Profile revisions affect service mappings.</strong>
           <p>
-            Keep registered activities and jurisdictions accurate. These records
-            will support relationship mapping and invoice assessments.
+            After a profile changes, review its existing mappings before using
+            them again.
           </p>
         </div>
       </div>

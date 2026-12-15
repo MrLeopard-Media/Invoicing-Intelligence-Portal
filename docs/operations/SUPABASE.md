@@ -1,12 +1,12 @@
 # Supabase setup and deployment runbook
 
-Current state: application and [foundation migration](../../supabase/migrations/202612120001_foundation.sql) are prepared locally. The hosted development project form is prepared in SkySaikat’s Org, Free plan, Europe, named `invoicing-intelligence-portal-dev`; creation is pending the owner's database-password entry. Do not reuse the unrelated zenSync projects. No paid plan or resources have been purchased.
+Provisioning is deferred to the organization Supabase account. No hosted project was found in the personal organization. Confirm the destination, region and environment with the project owner before creating resources.
 
 ## Provision and migrate
 
-1. Owner enters/generates and saves the database password privately, then submits project creation. Do not put the password in chat or Git. Browser control requires user takeover for new credential entry/submission.
+1. Create a development project in the organization account and store the database password privately. For an existing populated environment, follow the migration precautions in the [V1 guide](V1.md).
 2. Keep the Data API enabled. Disable automatic grants to new tables and enable automatic RLS. Keep exposed schemas at `public` and `graphql_public`; do not expose `app`.
-3. Apply the foundation migration to the new development database using the Supabase SQL editor, or use the official CLI with a linked project and `supabase db push`. Review the target before running. The migration is transactional and intended to run once. Do not apply the independent `db/design/schema.sql` artifact.
+3. Apply the [foundation migration](../../supabase/migrations/202612120001_foundation.sql) followed by the [workflow migration](../../supabase/migrations/202612150001_portal.sql) in the SQL editor, or review the linked project and run `supabase db push` with the official CLI. Apply each migration once. Keep the independent `db/design/schema.sql` out of this database.
 4. Record only project reference and region in operational notes. Put URL and keys in ignored `.env.local` using [.env.example](../../.env.example). Never print credential values to logs. `SUPABASE_SERVICE_ROLE_KEY` is server-only and must never have a `NEXT_PUBLIC_` prefix.
 5. Restart Next.js after changing environment configuration. For local operation, choose one canonical origin: `APP_BASE_URL=http://127.0.0.1:3000` and open that origin consistently. `localhost` and `127.0.0.1` have different cookies.
 
@@ -34,7 +34,7 @@ The route exchanges the one-time token, sets the session cookie and redirects to
 
 ## First administrator
 
-After the migration, URL, server-only key, Site URL and invitation template are configured:
+After both migrations, URL, server-only key, Site URL and invitation template are configured:
 
 ```sh
 npm run bootstrap:admin -- webdev@mrleopard.media
@@ -51,7 +51,7 @@ Use synthetic records in the named development project:
 - Admin accepts invitation, sets password, signs in, signs out and recovers access.
 - Admin creates and edits a company; refresh proves persistence and immutable history.
 - Duplicate jurisdiction/registration and stale edits fail without partial writes.
-- Standard user sees no company until assigned; then sees only that company's full profile/history.
+- Standard users see no companies until assigned. They then see full details for assigned companies and limited buyer directory entries for other active companies.
 - Direct authenticated RPC/table attempts cannot mutate as a standard user or cross workspace boundaries.
 - Disable member/revoke assignment and confirm the next request loses access.
 - Archive hides the company from standard members; restore preserves history.
@@ -63,6 +63,6 @@ Record evidence in [STATUS.md](../planning/STATUS.md). PGlite tests simulate Aut
 
 ## Later services and production
 
-Private Storage buckets, vector indexes, ingestion jobs, worker credentials and Gemini variables are future work; do not configure nonexistent workflows as ready. New migrations must preserve the foundation's history and access boundary. Use separate staging/production environments as budget permits. Confirm region, monthly budget, SMTP, MFA/session policy, recovery objectives and retention before production.
+Private Storage buckets, vector indexes, ingestion jobs, and worker credentials are future work; do not configure nonexistent workflows as ready. New migrations must preserve the foundation's history and access boundary. Use separate staging/production environments as budget permits. Confirm region, monthly budget, SMTP, MFA/session policy, recovery objectives and retention before production.
 
 Agree RPO/RTO and verify both database and Storage-object recovery. See [Supabase backup documentation](https://supabase.com/docs/guides/platform/backups) before selecting paid backup features. Deploy additive migrations, test in staging, then perform UAT. Roll back application versions first where compatible; never reset a live database to fix deployment failures.

@@ -1,6 +1,6 @@
 # Implementation backlog
 
-P01–P04 are **in progress**: scaffold/CI, the Auth/company database slice, login/admin controls and company create/edit/archive are implemented locally. Hosted setup, live acceptance, Storage and bulk import remain outstanding. P05–P20 are not started. Dependencies refer to ticket IDs. Move to done only with code, verification and review evidence in [STATUS.md](STATUS.md).
+The [V1 release candidate](../operations/V1.md) covers local portions of P01–P05, P07–P15, stale-data detection for P16 and a scoped chart and table for P17. P06 and P18–P20 remain open. The dates below are planning targets. Hosted tests, stakeholder review and evidence in [STATUS.md](STATUS.md) are required before closing tickets.
 
 | ID | Work | Dependencies | Requirement | Target |
 | --- | --- | --- | --- | --- |
@@ -28,4 +28,4 @@ P01–P04 are **in progress**: scaffold/CI, the Auth/company database slice, log
 
 ## Immediate next actions
 
-Finish hosted Supabase provisioning and run the live invite → assignment → persisted company acceptance checks. Then add private uploads and one durable ingestion job before expanding the AI pipeline. The development-only synthetic preview already supports visual review while cloud credentials are pending.
+Confirm [pilot inputs](../LEO-INPUTS.md) and the organization environment. Run live invitation, assignment, import, mapping and review checks against staging. Prioritize private source handling and a durable job queue for the remaining ingestion and generation work.
