@@ -1,6 +1,6 @@
 # Database design
 
-Status: review draft. [schema.sql](../../db/design/schema.sql) defines the relational baseline in the private `app` schema. It is deliberately outside `supabase/migrations`; do not deploy it as a finished security model.
+Status: full-domain review draft. [schema.sql](../../db/design/schema.sql) defines the 28-table target and must not be deployed directly. A separate seven-table [foundation migration](../../supabase/migrations/202612120001_foundation.sql) now implements Auth-linked membership, companies, versions, assignments, invitations and audit with RLS/RPCs. See the [implemented data dictionary](../operations/FOUNDATION.md). Later migrations will extend that foundation; differences in current profile storage and invitation tracking are intentional.
 
 ## Why Supabase rather than MongoDB
 

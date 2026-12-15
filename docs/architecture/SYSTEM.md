@@ -1,6 +1,6 @@
 # System architecture and user experience
 
-Status: proposed implementation. Use a TypeScript monorepo to share validation/types across Next.js, NestJS API, and a Node worker. Tailwind and accessible reusable components support the operational dashboard. Keep long-running ingestion and AI jobs outside browser requests.
+Status: full-system target architecture below. The implemented first slice is a single Next.js application with custom CSS and Supabase RPCs; see [foundation architecture](../operations/FOUNDATION.md). A separate NestJS service, worker, Redis and the monorepo layout remain planned. Long-running ingestion and AI jobs must stay outside browser requests.
 
 ```mermaid
 flowchart TB

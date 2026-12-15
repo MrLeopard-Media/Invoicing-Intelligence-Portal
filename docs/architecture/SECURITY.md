@@ -1,6 +1,6 @@
 # Access control and security design
 
-Status: proposed; not implemented. Supabase Auth authenticates; workspace membership and company assignments authorize. Never trust a client-supplied role, workspace, or company ID without lookup.
+Status: foundation Auth guards, assignment RLS and transactional admin/company RPCs are implemented and locally tested; hosted enforcement remains unverified. See [implemented security boundary](../operations/FOUNDATION.md). The broader resource matrix and worker/file controls below remain target requirements. Supabase Auth authenticates; membership and assignments authorize. Never trust a client-supplied role, workspace or company ID without lookup.
 
 ## Permission matrix
 

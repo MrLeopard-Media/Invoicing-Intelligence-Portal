@@ -1,6 +1,6 @@
 # Implementation backlog
 
-All implementation tickets start **not started**. Dependencies refer to ticket IDs. Move to done only with code, verification and review evidence in [STATUS.md](STATUS.md).
+The [V1 release candidate](../operations/V1.md) covers local portions of P01–P05, P07–P15, stale-data detection for P16 and a scoped chart and table for P17. P06 and P18–P20 remain open. The dates below are planning targets. Hosted tests, stakeholder review and evidence in [STATUS.md](STATUS.md) are required before closing tickets.
 
 | ID | Work | Dependencies | Requirement | Target |
 | --- | --- | --- | --- | --- |
@@ -28,4 +28,4 @@ All implementation tickets start **not started**. Dependencies refer to ticket I
 
 ## Immediate next actions
 
-Create the deployable Supabase migrations and application scaffold after the design is reviewed. Start with the narrow end-to-end path: invite → assigned company → source upload → one durable job → persisted result. Implement authorization before exposing company records. Create a synthetic dataset so UI work does not wait on private data.
+Confirm [pilot inputs](../LEO-INPUTS.md) and the organization environment. Run live invitation, assignment, import, mapping and review checks against staging. Prioritize private source handling and a durable job queue for the remaining ingestion and generation work.

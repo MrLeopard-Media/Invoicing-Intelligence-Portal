@@ -1,36 +1,27 @@
 # Project status
 
-Updated December 12, 2026 (Asia/Dhaka).
+Updated December 15, 2026 (Asia/Dhaka). The proposed December 22 pilot and January 9 full delivery still need stakeholder confirmation. See [inputs for Leo](../LEO-INPUTS.md).
 
-## Verified starting point
+## V1 release candidate
 
-The supplied repository had no application files and no commits. Origin points to SkySaikat/Invoicing-Intelligence-Portal. The four-page scope PDF was extracted and visually reviewed. There was no existing application, test suite, dev server, migration set or deployment to run.
+GitHub ownership transferred to [MrLeopard-Media](https://github.com/MrLeopard-Media/Invoicing-Intelligence-Portal). The repository remains public. Keep pilot files, secrets and private communications outside Git.
 
-## Completed in this planning session
-
-- Requirements and acceptance matrix covering the full PDF, including Contract/MSA export.
-- Stakeholder brief, architecture, database/ER design, permissions, AI/evidence strategy and API contract.
-- Dated delivery plan and backlog using the user's selected December 22 pilot / January 9 full release targets.
-- Supabase deployment runbook, test plan, decisions/risks and progress update procedure.
-- Existing WebDev-to-Leo email thread and update request verified.
-- Every-48-hour progress-update automation created and viewed successfully in Codex.
-- A 28-table PostgreSQL schema draft and repeatable local verification scripts.
+- [Foundation](../operations/FOUNDATION.md) includes Supabase SSR authentication, invitation and recovery flows, member roles and assignments, audit history and versioned company management.
+- [V1 workflow](../operations/V1.md) adds company import preview, a filterable relationship chart and table, directional service mappings, catalog evidence, optional Gemini drafting, invoice allocation, historical billing flags, review decisions, CSV and browser print exports.
+- Two migrations define twelve private tables. Hosted setup is deferred to the organization account. The personal organization showed no existing project to transfer. No Vercel production release has been made.
 
 ## Verification
 
-Executed successfully December 12, 2026:
+Local validation covered the production build, type checking, 11 application tests and 32 isolated database checks using PGlite with simulated Auth identities. Browser checks covered opening the sample workspace, switching service direction, exact two-line allocation, saving and reopening a review, admin history and CSV duplicate preview. Chrome reported an injected body attribute during hydration. The clean in-app browser did not reproduce the warning.
 
-- `node scripts/check-schema.mjs`: 14 checks passed in an isolated in-memory PostgreSQL runtime (PGlite 0.6.3). All 28 tables created; normalized registration uniqueness, opposite-direction edges, duplicate/self/cross-workspace edge rejection, lock reasons, revision references, positive amounts, request deduplication, paragraph/item limits and deny-by-default RLS verified.
-- `python3 scripts/check-doc-links.py`: 24 relative links across 15 Markdown files passed.
+## Remaining work
 
-These checks validate the portable design, not hosted Supabase Auth/Storage policies or the unimplemented business services. Production tests and application builds have not run. The local verification dependency is isolated under gitignored `.local/schema-check/`.
+The pilot depends on the [organization setup and hosted acceptance checks](../operations/SUPABASE.md), real email delivery and business sign-off. Gemini provider calls are untested. Private file retention, OCR, crawling, background jobs, bulk AI generation, pricing and jurisdiction validation, graph scale validation, MSA, performance, recovery and production UAT remain open. The target dates are at risk until these dependencies are agreed.
 
-## Not yet implemented or deployed
+## Communication
 
-Frontend, API, workers, Supabase cloud resources, Auth/RLS policies, ingestion, AI integrations, maps, descriptions, wizards, historical transaction import, graph, exports, deployment and UAT. SQL design is not an applied Supabase migration. No Gemini API key or Envato assets were used. No application build/test command exists yet.
+The December 14 scheduled run did not send an email. Neither Roundcube nor Apple Mail was accessible to the run, so the latest replies and Sent folder could not be checked. Review both before sending a catch-up reply. December 12 remains the last locally verified send.
 
-No project update email was sent during this initial planning session; the recurring schedule is active for future runs. Files are local working-tree changes and have not been committed or pushed.
+A progress reply was sent through Apple Mail from WebDev to Leo in the existing project thread, verified in Sent at **21:56 on December 12**. It described completed planning, Supabase setup in progress, the upcoming foundation work and the proposed pilot/full-delivery split. No claim of deployed functionality was made. The local ignored receipt is recorded for duplicate prevention.
 
-## Next work
-
-Resolve organization/region, approved sample data, jurisdictions/reviewer, pricing/history evidence and budget; implement P01–P03 and a narrow end-to-end ingestion path. Leo has not accepted the revised pilot/full-delivery split. The automation will inspect actual changes before each future update; scheduling does not itself implement features.
+The every-48-hour Codex progress automation remains active. It reads repository evidence before replying; it does not implement the application between scheduled updates and requires the local app/device/mail access to be available.

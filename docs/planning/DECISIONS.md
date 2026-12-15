@@ -4,8 +4,8 @@ Updated December 12, 2026. “Proposed” is not stakeholder approval.
 
 | ID | Decision | State | Why / owner |
 | --- | --- | --- | --- |
-| D01 | Supabase PostgreSQL, Auth, Storage, pgvector | Recommended | Strong relational fit; user already prefers Supabase. |
-| D02 | Next.js + NestJS + Node worker + Redis/BullMQ | Proposed | One language with explicit async worker boundary; aligns with PDF architecture options. |
+| D01 | Supabase PostgreSQL, Auth, Storage, pgvector | User selected | User explicitly authorized Supabase implementation. |
+| D02 | Next.js + Supabase RPCs initially; separate API/worker and Redis later | Foundation implemented locally | Reduce first-slice operational overhead; retain explicit async worker boundary for AI. |
 | D03 | Store a single ordered edge for Sales/Expenses views | Proposed | Avoid contradictory duplicate maps. |
 | D04 | Revisioned results; manual locks preserve but do not certify currentness | Proposed | Historical assessments must remain reproducible. |
 | D05 | Pilot Dec 22; full delivery Jan 9 | User selected | Stakeholder acceptance of change from Leo's Dec 22 full deadline still pending. |
@@ -17,7 +17,7 @@ Updated December 12, 2026. “Proposed” is not stakeholder approval.
 
 | ID | Needed input | Default for planning | Decision needed by |
 | --- | --- | --- | --- |
-| Q01 | Supabase organization/project and region | No live project selected or modified | Dec 14 |
+| Q01 | Supabase organization/project and region | New Free development project form prepared in SkySaikat’s Org, Europe; password and creation pending | Dec 14 |
 | Q02 | Initial jurisdictions, authoritative rules and designated reviewer | Unsupported rules require review | Dec 14 |
 | Q03 | Sample company/catalog and transaction history; retention | Synthetic data first; history gaps visible | Dec 14 |
 | Q04 | AI/crawl/hosting monthly and per-job budget | No paid resources or model calls provisioned in planning | Dec 14 |
