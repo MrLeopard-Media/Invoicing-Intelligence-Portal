@@ -69,12 +69,8 @@ export default async function Services({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">SELL & BUY</p>
           <h1>Service network</h1>
-          <p>
-            Find a counterparty and the description that applies to this
-            direction.
-          </p>
+          <p>Choose a company to see what it sells or buys</p>
         </div>
         <Link
           href={"/checks/new?seller=" + focus.id}

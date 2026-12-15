@@ -60,11 +60,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
         </label>
       )}
       <button className="button primary full" disabled={pending || !configured}>
-        {pending
-          ? "Please wait…"
-          : reset
-            ? "Send reset link"
-            : "Sign in to workspace"}
+        {pending ? "Please wait…" : reset ? "Send reset link" : "Sign in"}
       </button>
       <button
         type="button"
@@ -74,8 +70,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
         {reset ? "Back to sign in" : "Forgot your password?"}
       </button>
       <p className="muted small">
-        Access is by invitation. Contact your administrator if you need an
-        account.
+        Need access? Ask your administrator for an invitation.
       </p>
     </form>
   );

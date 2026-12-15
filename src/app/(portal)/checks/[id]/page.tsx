@@ -23,7 +23,7 @@ export default async function Report({
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">INVOICE CHECK · {id.slice(0, 8)}</p>
+          <p className="eyebrow">Invoice check · {id.slice(0, 8)}</p>
           <h1>{money(r.total, r.currency)}</h1>
           <p>
             {r.seller} ({r.seller_country}, v{r.seller_version}) → {r.buyer} (

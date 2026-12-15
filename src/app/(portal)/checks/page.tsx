@@ -16,7 +16,6 @@ export default async function Checks({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">PRE-FLIGHT</p>
           <h1>Invoice checks</h1>
           <p>Review proposed transactions and their saved evidence.</p>
         </div>
@@ -38,7 +37,7 @@ export default async function Checks({
               <thead>
                 <tr>
                   <th>Seller → Buyer</th>
-                  <th>Total</th>
+                  <th className="numeric">Total</th>
                   <th>Mapping</th>
                   <th>Review</th>
                   <th>Recorded</th>
@@ -52,7 +51,9 @@ export default async function Checks({
                         {c.report.seller} → {c.report.buyer}
                       </Link>
                     </td>
-                    <td>{money(c.report.total, c.report.currency)}</td>
+                    <td className="numeric">
+                      {money(c.report.total, c.report.currency)}
+                    </td>
                     <td>
                       {findings[c.report.status]}
                       {c.stale ? " · Outdated" : ""}

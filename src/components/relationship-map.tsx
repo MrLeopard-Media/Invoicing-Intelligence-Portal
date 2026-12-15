@@ -87,7 +87,7 @@ export function RelationshipMap({
                   <path
                     d={`M 1 ${mid} C 55 ${mid} 45 ${y} 99 ${y}`}
                     fill="none"
-                    stroke="#82b8f9"
+                    stroke="var(--blue)"
                     strokeWidth="1.5"
                     vectorEffect="non-scaling-stroke"
                   />
@@ -97,7 +97,7 @@ export function RelationshipMap({
                         ? `M 0 ${mid} l 9 -5 v 10 z`
                         : `M 100 ${y} l -9 -5 v 10 z`
                     }
-                    fill="#b9d8ff"
+                    fill="var(--blue)"
                   />
                 </g>
               );

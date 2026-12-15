@@ -12,7 +12,7 @@ export default async function Import() {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">COMPANY DIRECTORY</p>
+          <p className="eyebrow">Company directory</p>
           <h1>Import companies</h1>
           <p>
             Preview the first worksheet or a UTF-8 CSV file. Nothing is saved

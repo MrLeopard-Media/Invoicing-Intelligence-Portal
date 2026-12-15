@@ -15,11 +15,9 @@ export default async function Administration() {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">WORKSPACE MANAGEMENT</p>
           <h1>Administration</h1>
-          <p>The right access, for the right people.</p>
+          <p>Manage team access, billing history and recent activity</p>
         </div>
-        <span className="badge">Administrator access</span>
       </div>
       <BillingHistory summary={history.data} />
       <section className="panel detail-panel">

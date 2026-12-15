@@ -11,7 +11,7 @@ export default async function Password() {
   return (
     <main className="standalone">
       <section className="panel auth-card">
-        <p className="eyebrow">ACCOUNT SECURITY</p>
+        <p className="eyebrow">Account security</p>
         <h1>Set your password</h1>
         <p>Choose a unique password with at least 12 characters.</p>
         <PasswordForm />

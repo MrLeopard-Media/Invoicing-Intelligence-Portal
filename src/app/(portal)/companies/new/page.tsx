@@ -10,7 +10,6 @@ export default async function NewCompany() {
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">GROW YOUR NETWORK</p>
           <h1>Add a company</h1>
           <p>
             Create a registered entity profile. Required fields are marked with

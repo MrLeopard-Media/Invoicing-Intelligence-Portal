@@ -30,7 +30,7 @@ export default async function CompanyPage({
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">COMPANY PROFILE</p>
+          <p className="eyebrow">Company profile</p>
           <h1>{c.legal_name}</h1>
           <p>
             {c.registration_number} · {c.registration_jurisdiction} · Revision{" "}

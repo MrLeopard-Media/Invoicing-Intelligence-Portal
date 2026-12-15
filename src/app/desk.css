@@ -1,0 +1,338 @@
+.desk-summary {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 34%);
+  align-items: center;
+  padding: 24px 0;
+  margin-bottom: 24px;
+}
+.desk-summary dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+}
+.desk-summary dl > div,
+.breakdown {
+  padding: 4px 24px;
+}
+.desk-summary dl > div + div,
+.breakdown {
+  border-left: 1px solid var(--line);
+}
+.desk-summary dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.desk-summary dd {
+  margin: 8px 0 0;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.breakdown {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 0;
+}
+.breakdown svg {
+  width: 88px;
+  height: 88px;
+  flex: none;
+}
+.breakdown > div {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  font-size: 0.8125rem;
+}
+.breakdown strong {
+  margin-bottom: 2px;
+}
+.breakdown span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+}
+.breakdown span:before,
+.result:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.breakdown span:last-child:before {
+  background: var(--flag);
+}
+.breakdown b {
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 500;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(268px, 30%);
+  gap: 24px;
+  align-items: start;
+}
+.dashboard-grid .panel-toolbar {
+  min-height: 68px;
+}
+.dashboard-grid aside {
+  min-width: 0;
+}
+.desk-links {
+  padding: 20px 12px 12px;
+}
+.desk-links h2 {
+  padding: 0 8px 12px;
+}
+.desk-links a,
+.shortcuts > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--secondary);
+  font-weight: 500;
+  padding: 12px 8px;
+  line-height: 20px;
+  border-radius: 8px;
+}
+.desk-links svg,
+.shortcuts svg,
+.ledger > a > svg {
+  color: var(--muted);
+}
+.desk-links svg:last-child {
+  margin-left: auto;
+}
+.shortcuts .panel-toolbar {
+  min-height: 0;
+  padding: 20px;
+}
+.shortcuts > a {
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+.shortcuts > a:last-child,
+.ledger > a:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+:is(.desk-links, .shortcuts, .ledger) > a:hover {
+  background: var(--bg);
+  color: var(--blue);
+}
+.ledger {
+  container-type: inline-size;
+}
+.ledger-head,
+.ledger > a {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(104px, 18%) minmax(
+      124px,
+      23%
+    ) 18px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+}
+.ledger-head {
+  background: var(--bg);
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-block: 10px;
+  font-weight: 500;
+}
+.ledger-head span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ledger-head span:nth-child(3),
+.amount,
+.numeric {
+  text-align: right;
+}
+.ledger .amount {
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ledger time {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.route {
+  display: grid;
+  gap: 4px;
+  position: relative;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.route > span:last-child {
+  font-weight: 400;
+  color: var(--secondary);
+}
+.route:before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  border-left: 1px solid #94abe6;
+}
+.route > span:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  background: var(--panel);
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  position: absolute;
+  left: 1px;
+  top: 7px;
+}
+.route > span:last-child:before {
+  top: auto;
+  bottom: 7px;
+  background: var(--blue);
+}
+.ledger .result {
+  justify-self: start;
+  gap: 6px;
+  white-space: normal;
+  line-height: 16px;
+  padding: 4px 8px;
+}
+.result:before {
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+}
+.badge.blue {
+  color: #214eb6;
+  background: var(--blue-soft);
+}
+.badge.amber {
+  color: #874900;
+  background: #fff3d9;
+}
+.badge.red {
+  color: #a6322b;
+  background: #fff0ee;
+}
+.onboarding {
+  border-top: 1px solid var(--line);
+}
+.onboarding > svg {
+  width: 36px;
+  height: 36px;
+  color: var(--blue);
+}
+@container (max-width:560px) {
+  .ledger .ledger-head {
+    display: none;
+  }
+  .ledger > a {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 38%);
+    gap: 12px;
+    padding: 16px;
+  }
+  .ledger .result {
+    grid-row: 2;
+    grid-column: 1/-1;
+    margin-left: 20px;
+  }
+  .ledger > a > svg {
+    display: none;
+  }
+  .ledger .amount {
+    align-self: start;
+  }
+}
+@media (max-width: 1160px) {
+  .desk-summary dl > div,
+  .breakdown {
+    padding-inline: 16px;
+  }
+  .breakdown {
+    gap: 16px;
+  }
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-grid aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+}
+@media (max-width: 960px) {
+  .desk-summary {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .breakdown {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .breakdown > div {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .breakdown svg {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (max-width: 600px) {
+  .dashboard-grid aside {
+    display: block;
+  }
+  .dashboard-grid {
+    gap: 0;
+  }
+  .desk-summary {
+    margin-bottom: 16px;
+  }
+  .desk-summary dl > div {
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .desk-summary dt {
+    font-size: 0.8125rem;
+  }
+  .desk-summary dd {
+    font-size: 1.625rem;
+  }
+  .breakdown > div {
+    display: grid;
+    gap: 4px;
+    justify-content: stretch;
+  }
+  .breakdown svg {
+    width: 72px;
+    height: 72px;
+  }
+  .dashboard-grid .panel-toolbar {
+    min-height: 0;
+  }
+}

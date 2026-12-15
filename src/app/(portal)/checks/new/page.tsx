@@ -16,7 +16,6 @@ export default async function Create({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">INVOICE PRE-FLIGHT</p>
           <h1>New invoice check</h1>
           <p>
             Check a proposed transaction against the service network before

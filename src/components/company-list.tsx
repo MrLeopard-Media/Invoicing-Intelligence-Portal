@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { Building2, Plus, Search, Globe2, ChevronRight } from "lucide-react";
+import {
+  Building2,
+  Plus,
+  Search,
+  Globe2,
+  ChevronRight,
+  Info,
+} from "lucide-react";
 import type { CompanyList, Context } from "@/lib/types";
 export function CompanyDirectory({
   list,
@@ -18,13 +25,14 @@ export function CompanyDirectory({
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">YOUR COMPANY NETWORK</p>
           <h1>
             Companies<span className="count-pill">{list.total}</span>
           </h1>
           <p>
-            One place for every entity, its activities, and its business
-            context.
+            {context.member.role === "admin"
+              ? "All workspace companies"
+              : "Companies assigned to you"}{" "}
+            · Registration details and profile revisions
           </p>
         </div>
         {context.member.role === "admin" && !preview && (
@@ -39,48 +47,17 @@ export function CompanyDirectory({
           </div>
         )}
       </div>
-      <div className="directory-stats">
-        <div>
-          <span className="metric-icon">
-            <Building2 size={21} />
-          </span>
-          <div>
-            <strong>{list.total}</strong>
-            <span>
-              {status === "archived"
-                ? "Archived entities"
-                : "Companies in this view"}
-            </span>
-          </div>
-        </div>
-        <div>
-          <span className="metric-icon violet">
-            <ShieldIcon />
-          </span>
-          <div>
-            <strong>
-              {context.member.role === "admin"
-                ? "Full workspace"
-                : "Assigned only"}
-            </strong>
-            <span>Your access scope</span>
-          </div>
-        </div>
-        <div>
-          <span className="metric-icon amber">
-            <Globe2 size={21} />
-          </span>
-          <div>
-            <strong>Evidence first</strong>
-            <span>Registered company context</span>
-          </div>
-        </div>
-      </div>
       <section className="panel directory-panel">
         <div className="panel-toolbar">
           <div>
             <h2>Company directory</h2>
-            <p>Registered entities in your workspace</p>
+            <p>
+              {status === "archived"
+                ? "Archived companies"
+                : status === "all"
+                  ? "Active and archived companies"
+                  : "Active companies"}
+            </p>
           </div>
           <form
             className="filter-form"
@@ -93,7 +70,7 @@ export function CompanyDirectory({
                 aria-label="Search companies"
                 name="q"
                 defaultValue={search}
-                placeholder="Search name or registration…"
+                placeholder="Name or registration"
                 maxLength={200}
               />
             </div>
@@ -116,23 +93,23 @@ export function CompanyDirectory({
         </div>
         {list.data.length ? (
           <div className="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Company</th>
-                  <th>Registration</th>
-                  <th>Jurisdiction</th>
-                  <th>Status</th>
-                  <th>Profile</th>
-                  <th>
+            <table role="table" aria-label="Company directory">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader">Company</th>
+                  <th role="columnheader">Registration</th>
+                  <th role="columnheader">Jurisdiction</th>
+                  <th role="columnheader">Status</th>
+                  <th role="columnheader">Profile</th>
+                  <th role="columnheader">
                     <span className="sr-only">Open</span>
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {list.data.map((c) => (
-                  <tr key={c.id}>
-                    <td>
+                  <tr role="row" key={c.id}>
+                    <td role="cell">
                       <div className="company-cell">
                         <span className="company-logo">
                           {c.legal_name
@@ -155,26 +132,28 @@ export function CompanyDirectory({
                         </div>
                       </div>
                     </td>
-                    <td className="mono">{c.registration_number}</td>
-                    <td>
+                    <td role="cell" className="mono">
+                      {c.registration_number}
+                    </td>
+                    <td role="cell">
                       <span className="country-label">
                         <Globe2 size={14} />
                         {c.registration_jurisdiction}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell">
                       <span
                         className={`badge ${c.archived_at ? "gray" : "green"}`}
                       >
                         {c.archived_at ? "Archived" : "Active"}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell">
                       <span className="revision-label">
                         Revision {c.row_version}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell">
                       <Link
                         href={preview ? "/preview" : `/companies/${c.id}`}
                         className="icon-button"
@@ -194,21 +173,19 @@ export function CompanyDirectory({
               <Building2 size={30} />
             </div>
             <h3>
-              {search
-                ? "No matching companies"
-                : "Your company network starts here"}
+              {search ? "No matching companies" : "No companies in this view"}
             </h3>
             <p>
               {search
                 ? "Try another name or registration number."
                 : context.member.role === "admin"
-                  ? "Add the first company to build a clear picture of your business network."
+                  ? "Add a company or change the status filter."
                   : "Your administrator will assign companies to your account."}
             </p>
             {context.member.role === "admin" && !search && (
               <Link href="/companies/new" className="button primary">
                 <Plus size={16} />
-                Add your first company
+                Add company
               </Link>
             )}
           </div>
@@ -217,7 +194,9 @@ export function CompanyDirectory({
           <span>
             {list.total === 0
               ? "No companies"
-              : `Showing ${(list.page - 1) * 25 + 1}–${Math.min(list.page * 25, list.total)} of ${list.total} companies`}
+              : list.total === 1
+                ? "1 company"
+                : `Showing ${(list.page - 1) * 25 + 1}–${Math.min(list.page * 25, list.total)} of ${list.total} companies`}
           </span>
           <div className="pagination">
             {list.page > 1 && (
@@ -240,9 +219,9 @@ export function CompanyDirectory({
         </div>
       </section>
       <div className="context-note">
-        <span className="note-icon">i</span>
+        <Info aria-hidden="true" />
         <div>
-          <strong>Profile revisions affect service mappings.</strong>
+          <strong>Profile changes affect service mappings</strong>
           <p>
             After a profile changes, review its existing mappings before using
             them again.
@@ -250,21 +229,5 @@ export function CompanyDirectory({
         </div>
       </div>
     </>
-  );
-}
-function ShieldIcon() {
-  return (
-    <svg
-      width="21"
-      height="21"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      aria-hidden="true"
-    >
-      <path d="M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7l-9-4Z" />
-      <path d="m8 12 3 3 5-6" />
-    </svg>
   );
 }

@@ -10,7 +10,7 @@ export default function Setup() {
         <span className="setup-icon">
           <Database size={30} />
         </span>
-        <p className="eyebrow">WORKSPACE SETUP</p>
+        <p className="eyebrow">Workspace setup</p>
         <h1>
           Workspace setup
           <br />
